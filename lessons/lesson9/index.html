@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<title>الدعوة الإصلاحية (ISLM 141) - المحاضرة التاسعة</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Tajawal:wght@500;700;800;900&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+/* ================= المتغيرات والألوان ================= */
+:root {
+  --navy: #0a1628;
+  --navy2: #152238;
+  --gold: #c9973a;
+  --gold-light: #e8c678;
+  --cream: #f9f8f4; 
+  --blue: #1d4ed8;
+  --green: #059669;
+  --red: #dc2626;
+  --text-main: #1e293b;
+  --text-muted: #475569;
+  
+  --font-title: 'Tajawal', sans-serif;
+  --font-body: 'IBM Plex Sans Arabic', sans-serif;
+  --font-quran: 'Amiri', serif;
+  
+  --rad: 12px;
+  --shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  --border: #e2e8f0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; font-family: var(--font-body); background: var(--cream); color: var(--text-main); overflow: hidden; }
+.app { height: 100%; display: flex; flex-direction: column; }
+
+/* ================= تلوين النصوص العلمي ================= */
+.term-blue { color: var(--blue); font-weight: 700; font-size: 1.05rem; }
+.hl-green { color: var(--green); font-weight: 700; }
+.hl-red { color: var(--red); font-weight: 700; }
+.section-head { color: var(--navy); font-weight: 800; font-size: 1.1rem; margin-top: 15px; margin-bottom: 5px; display: inline-block; border-bottom: 2px solid var(--gold); }
+
+/* ================= الهيدر ================= */
+.hdr { background: var(--navy); padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid var(--gold); z-index: 100; box-shadow: 0 4px 15px rgba(0,0,0,0.15); color: #fff; }
+.hdr-right { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.hdr-dr { color: var(--gold); font-family: var(--font-title); font-weight: 700; font-size: 0.95rem; }
+.logo-box { height: 45px; background: transparent; display: flex; align-items: center; justify-content: center; }
+.logo-box img { max-height: 100%; object-fit: contain; }
+.hdr-center { text-align: center; flex: 1; }
+.hdr-course { font-family: var(--font-quran); font-size: 1.8rem; color: var(--gold-light); font-weight: 700; margin-bottom: 2px; }
+.hdr-lecture { font-size: 0.95rem; color: #cbd5e1; font-family: var(--font-title); }
+.hdr-stu { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); padding: 6px 12px; border-radius: 8px; font-weight: 600; font-size: 0.85rem; color: #fff; }
+
+/* ================= التخطيط ================= */
+.main { flex: 1; overflow: hidden; position: relative; }
+.scr { position: absolute; inset: 0; overflow-y: auto; padding: 20px 20px 120px; display: none; opacity: 0; transition: 0.4s ease; max-width: 1000px; margin: 0 auto; width: 100%; scrollbar-width: thin; }
+.scr.on { display: block; opacity: 1; animation: fadeIn 0.4s; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ================= شاشة الدخول ================= */
+.welcome-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: url('https://www.transparenttextures.com/patterns/arabesque.png') repeat, var(--cream); }
+.welcome-box { background: #fff; padding: 40px 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); max-width: 500px; width: 100%; text-align: center; border-top: 5px solid var(--navy); }
+.welcome-box .logo-box-login { background: transparent; height: 80px; margin-bottom: 15px; display: flex; justify-content: center; }
+.welcome-box .logo-box-login img { max-height: 100%; }
+.w-title { font-family: var(--font-title); color: var(--navy); font-size: 2.2rem; font-weight: 900; margin-bottom: 10px; }
+.w-sub { color: var(--gold); font-size: 1.2rem; font-weight: 700; margin-bottom: 10px; }
+.w-dr { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 30px; }
+.welcome-input { width: 100%; padding: 16px; border-radius: 8px; border: 1px solid var(--border); outline: none; margin-bottom: 15px; font-family: var(--font-body); font-size: 1rem; text-align: center; background: #fdfbf7; transition: 0.3s; }
+.welcome-input:focus { border-color: var(--gold); background: #fff; }
+.w-btn { width: 100%; background: var(--navy); color: #fff; padding: 16px; border-radius: 8px; font-family: var(--font-title); font-weight: 800; font-size: 1.2rem; border: none; cursor: pointer; transition: 0.3s; margin-top: 10px; }
+.w-btn:hover { background: var(--gold); color: var(--navy); }
+
+/* ================= 0. شاشة الفيديو التمهيدية ================= */
+.video-wrapper { margin: 20px 0; border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); border: 3px solid var(--gold); background: #0a1628; display: flex; justify-content: center; align-items: center; position: relative; }
+.video-wrapper video { width: 100%; max-height: 500px; display: block; object-fit: cover; }
+.num-list { list-style: none; padding: 0; margin: 16px 0; counter-reset: item; }
+.num-list li { counter-increment: item; padding: 14px 50px 14px 14px; margin-bottom: 10px; background: linear-gradient(90deg, #f8f6f1, #fff); border-radius: 14px; border: 1px solid rgba(0,0,0,.05); position: relative; line-height: 1.8; }
+.num-list li::before { content: counter(item); position: absolute; right: 12px; top: 12px; width: 30px; height: 30px; border-radius: 50%; background: var(--gold); color: #fff; display: grid; place-items: center; font-weight: 900; font-size: .85rem; }
+.gold-text { color: var(--gold); font-weight: 800; }
+
+/* ================= 1. البانر الرئيسي ================= */
+.hero-banner { background: #fcf9f2; border: 1px solid #eaddc4; border-radius: var(--rad); padding: 30px; text-align: center; margin-bottom: 30px; margin-top: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.02); }
+.hero-icon { font-size: 2.5rem; margin-bottom: 10px; }
+.hero-title { font-family: var(--font-title); font-size: 2.2rem; color: var(--navy); font-weight: 900; margin-bottom: 10px; }
+.hero-sub { color: var(--gold); font-weight: 700; font-size: 1.1rem; margin-bottom: 20px; }
+.hero-line { height: 3px; background: linear-gradient(to left, transparent, var(--gold), transparent); margin: 20px auto; width: 80%; }
+.hero-tags { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.hero-tag { background: #fff; border: 1px solid #eaddc4; padding: 6px 18px; border-radius: 20px; font-size: 0.9rem; font-weight: 700; color: var(--navy); }
+
+/* ================= 2. شبكات المعلومات ================= */
+.block-header { font-family: var(--font-title); font-size: 1.6rem; color: var(--navy); font-weight: 900; margin: 30px 0 15px; }
+.info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-bottom: 30px; }
+.info-card { background: #fff; border: 1px solid var(--border); border-radius: var(--rad); padding: 20px; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.02); }
+.info-card-icon { font-size: 2rem; margin-bottom: 10px; }
+.info-card-title { font-family: var(--font-title); font-weight: 900; color: var(--navy); font-size: 1.1rem; margin-bottom: 8px; }
+.info-card-desc { color: var(--text-main); font-size: 0.95rem; line-height: 1.6; }
+
+/* ================= 3. المدخل والآية ================= */
+.intro-text { font-size: 1.1rem; line-height: 1.8; color: var(--text-main); margin-bottom: 15px; border-right: 4px solid var(--gold); padding-right: 15px; background: #fff; padding: 15px; border-radius: 8px; }
+.verse-box { background: #fdfaf3; border: 2px solid #eaddc4; border-radius: var(--rad); padding: 30px; text-align: center; margin-bottom: 30px; box-shadow: inset 0 0 20px rgba(201,151,58,0.05); }
+.verse-basmala { font-family: var(--font-quran); color: var(--gold); font-size: 1.8rem; margin-bottom: 10px; }
+.verse-text { font-family: var(--font-quran); font-size: 1.6rem; color: var(--navy); line-height: 2.2; margin-bottom: 15px; }
+.verse-ref { font-size: 1rem; color: var(--gold); font-weight: 700; font-family: var(--font-title); }
+
+/* ================= 4. النص الشامل (الأكورديون) ================= */
+.accordion { background: #fff; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.02); overflow: hidden; }
+.accordion-header { padding: 18px 20px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-family: var(--font-title); font-weight: 800; font-size: 1.15rem; color: var(--navy); background: linear-gradient(to left, #fff, #fdfbf7); transition: 0.3s; border-right: 4px solid var(--gold); }
+.accordion-header:hover { background: var(--cream); }
+.accordion-icon { color: var(--gold); font-weight: bold; font-size: 1.2rem; transition: 0.3s; }
+.accordion.active .accordion-icon { transform: rotate(45deg); }
+.accordion-body { max-height: 0; overflow: hidden; transition: 0.5s ease; padding: 0 20px; font-size: 1.05rem; line-height: 2.1; color: var(--text-main); }
+.accordion.active .accordion-body { padding: 25px 20px; max-height: 4000px; border-top: 1px solid var(--border); }
+.accordion-body ul, .accordion-body ol { margin-right: 25px; margin-bottom: 15px; margin-top: 10px; }
+.accordion-body li { margin-bottom: 10px; padding-right: 5px; }
+
+/* ================= 5. الخرائط الذهنية ================= */
+.tree-container { display: flex; flex-direction: column; align-items: center; background: #fff; border: 1px solid var(--border); border-radius: var(--rad); padding: 30px; overflow-x: auto; margin-bottom: 30px; box-shadow: 0 2px 5px rgba(0,0,0,0.02); }
+.tree-root { background: var(--navy); color: #fff; padding: 12px 30px; border-radius: 8px; font-family: var(--font-title); font-weight: 800; font-size: 1.2rem; border-bottom: 3px solid var(--gold); margin-bottom: 30px; position: relative; z-index: 2; }
+.tree-branches { display: flex; gap: 20px; position: relative; justify-content: center; }
+.tree-branches::before { content: ''; position: absolute; top: -16px; left: 15%; right: 15%; height: 2px; background: var(--gold); }
+.tree-branches::after { content: ''; position: absolute; top: -30px; left: 50%; width: 2px; height: 16px; background: var(--gold); }
+.tree-node { position: relative; display: flex; flex-direction: column; align-items: center; width: 180px; }
+.tree-node::before { content: ''; position: absolute; top: -16px; left: 50%; width: 2px; height: 16px; background: var(--gold); }
+.tree-leaf { background: #fdfbf7; border: 1px solid var(--gold); color: var(--navy); padding: 15px; border-radius: 8px; text-align: center; width: 100%; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+.tree-leaf h4 { font-family: var(--font-title); font-size: 1.05rem; font-weight: 900; margin-bottom: 8px; }
+.tree-leaf p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.5; font-weight: 600; }
+
+/* ================= 6. التمارين ================= */
+.app-scenario { background: #f8fafc; border-right: 4px solid var(--blue); padding: 15px 20px; border-radius: 8px; margin-bottom: 15px; font-size: 1.05rem; line-height: 1.7; font-weight: 600; color: var(--navy); }
+.ex-box { border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 20px; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
+.ex-q { font-weight: 700; font-size: 1.1rem; margin-bottom: 15px; color: var(--navy); }
+.ex-opts { display: flex; gap: 10px; flex-wrap: wrap; }
+.ex-btn { flex: 1; min-width: 140px; background: #f8fafc; border: 1px solid var(--border); padding: 12px; border-radius: 8px; font-family: var(--font-body); font-weight: 600; cursor: pointer; transition: 0.2s; color: var(--navy); }
+.ex-btn:hover { border-color: var(--gold); background: #fff; }
+.ex-fb { display: none; margin-top: 15px; padding: 15px; border-radius: 8px; font-size: 0.95rem; font-weight: 700; line-height: 1.6; }
+.ex-fb.right { display: block; background: #d1fae5; color: #065f46; border: 1px solid var(--green); }
+.ex-fb.wrong { display: block; background: #fee2e2; color: #991b1b; border: 1px solid var(--red); }
+
+.game-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+.g-item, .g-choice { padding: 15px; border-radius: 8px; font-weight: 700; cursor: pointer; text-align: center; display: flex; align-items: center; justify-content: center; min-height: 60px; transition: 0.2s; font-size: 0.95rem; line-height: 1.5; }
+.g-item { background: var(--navy); color: #fff; }
+.g-choice { background: #fff; border: 2px solid var(--gold); color: var(--navy); }
+.g-item.active { transform: scale(1.05); background: var(--gold); }
+.g-choice:hover { background: #fdfbf7; }
+.g-item.done, .g-choice.done { opacity: 0.5; background: var(--green) !important; border-color: var(--green) !important; color: #fff !important; pointer-events: none; }
+
+/* ================= شريط التقدم والأزرار ================= */
+.progress-tracker { display: flex; justify-content: space-between; align-items: center; background: #fff; padding: 15px 20px; border-radius: 12px; border: 1px solid var(--border); margin: 20px 0; font-weight: 700; color: var(--navy); }
+.prog-dots { display: flex; gap: 8px; }
+.prog-dot { width: 14px; height: 14px; border-radius: 50%; background: #e2e8f0; transition: 0.3s; }
+.prog-dot.done { background: var(--green); box-shadow: 0 0 8px rgba(5,150,105,0.4); }
+
+.nav-row { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; }
+.nav-btn { border: none; padding: 14px 28px; border-radius: 30px; font-family: var(--font-title); font-weight: 800; font-size: 1.1rem; cursor: pointer; transition: 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+.btn-gold { background: var(--gold); color: #fff; }
+.btn-navy { background: var(--navy); color: #fff; }
+.btn-outline { background: #fff; border: 2px solid var(--navy); color: var(--navy); }
+.nav-btn:disabled { background: #cbd5e1; color: #64748b; box-shadow: none; cursor: not-allowed; }
+
+/* ================= التبويبات السفلية والنوازل ================= */
+.bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 100; background: rgba(255,255,255,0.98); border-top: 3px solid var(--gold); padding: 10px 20px max(10px, env(safe-area-inset-bottom)); box-shadow: 0 -5px 20px rgba(0,0,0,0.05); display: none; }
+.bottom-inner { max-width: 1000px; margin: 0 auto; display: flex; justify-content: center; gap: 15px; }
+.btab { background: transparent; border: none; color: var(--text-muted); font-family: var(--font-title); font-weight: 800; font-size: 1.05rem; padding: 10px 20px; border-radius: 12px; cursor: pointer; transition: 0.3s; display: flex; align-items: center; gap: 8px; }
+.btab.act { background: var(--navy); color: var(--gold-light); }
+.btab.locked { opacity: 0.4; cursor: not-allowed; }
+
+.essay-item { border-radius: 12px; margin-bottom: 15px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.05); transition: 0.3s; }
+.essay-navy .essay-q { background: var(--navy); color: #fff; border-bottom: 3px solid var(--gold); }
+.essay-gold .essay-q { background: var(--gold); color: var(--navy); border-bottom: 3px solid var(--navy); }
+.essay-q { padding: 18px 20px; font-family: var(--font-title); font-weight: 800; font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; gap: 15px; }
+.essay-q::before { content: "▼"; font-size: 0.9rem; transition: 0.3s; }
+.essay-item.open .essay-q::before { transform: rotate(180deg); }
+.essay-a { max-height: 0; overflow: hidden; transition: 0.4s ease; background: #fff; font-size: 1.05rem; line-height: 1.9; color: var(--text-main); }
+.essay-item.open .essay-a { padding: 20px; max-height: 1000px; }
+
+/* التقييم النهائي والمراجعة */
+.qz-card { background: #fff; border-radius: 12px; padding: 30px; margin-bottom: 20px; border: 1px solid var(--border); box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+.qz-opt { display: block; width: 100%; padding: 16px; margin: 10px 0; border: 2px solid #e2e8f0; border-radius: 8px; background: #fff; cursor: pointer; text-align: right; font-family: var(--font-body); font-size: 1rem; font-weight: 600; transition: 0.2s; }
+.qz-opt:hover { border-color: var(--navy); background: #f8fafc; }
+.qz-opt.right { background: var(--green); color: #fff; border-color: var(--green); }
+.qz-opt.wrong { background: var(--red); color: #fff; border-color: var(--red); }
+
+.fc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 30px;}
+.fc { height: 180px; perspective: 1000px; cursor: pointer; }
+.fc-in { position: relative; width: 100%; height: 100%; transition: 0.6s; transform-style: preserve-3d; border-radius: 16px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+.fc.flip .fc-in { transform: rotateY(180deg); }
+.fc-f, .fc-b { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 16px; padding: 20px; display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.6; }
+.fc-f { background: var(--navy); color: #fff; font-weight: 700; font-size: 1.1rem; border: 2px solid var(--gold); }
+.fc-b { background: #fff; border: 2px solid var(--navy); color: var(--navy); transform: rotateY(180deg); font-weight: 600; }
+
+.toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: var(--navy); color: var(--gold-light); padding: 12px 25px; border-radius: 30px; font-weight: 700; z-index: 1000; opacity: 0; transition: 0.3s; pointer-events: none; border: 1px solid var(--gold); }
+.toast.on { opacity: 1; }
+
+/* ================= أزرار الطي/الفتح ================= */
+.toggle-btn {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.25);
+  color: #fff;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: bold;
+  transition: 0.25s;
+  font-family: var(--font-body);
+  flex-shrink: 0;
+}
+.toggle-btn:hover { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+
+.hdr-left { display: flex; align-items: center; gap: 10px; }
+
+.hdr.collapsed { padding: 4px 20px; border-bottom-width: 2px; }
+.hdr.collapsed .hdr-right,
+.hdr.collapsed .hdr-center,
+.hdr.collapsed .hdr-stu { display: none; }
+.hdr.collapsed .hdr-toggle { transform: rotate(180deg); }
+
+.bbar-toggle {
+  position: absolute;
+  top: -28px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--navy);
+  color: var(--gold-light);
+  border: 1px solid var(--gold);
+  border-bottom: none;
+  padding: 4px 18px;
+  border-radius: 8px 8px 0 0;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 800;
+  z-index: 101;
+  font-family: var(--font-title);
+  transition: 0.25s;
+}
+.bbar-toggle:hover { background: var(--gold); color: var(--navy); }
+.bbar-toggle.collapsed { transform: translateX(-50%) rotate(180deg); }
+
+.bottom-bar.collapsed { padding: 4px 20px; border-top-width: 2px; }
+.bottom-bar.collapsed .bottom-inner { display: none; }
+
+/* ================= رابط لوحة التحكم في شاشة الدخول ================= */
+.admin-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 22px;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-family: var(--font-title);
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 8px 14px;
+  border-radius: 8px;
+  transition: 0.25s;
+  text-decoration: none;
+}
+.admin-link:hover { color: var(--gold); background: #fdfbf7; }
+
+/* ================= نافذة لوحة التحكم (Modal) ================= */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 22, 40, 0.72);
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.modal-backdrop.on { display: flex; animation: fadeIn 0.3s; }
+
+.modal {
+  background: #fff;
+  border-radius: 20px;
+  max-width: 620px;
+  width: 100%;
+  max-height: 92vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+  border-top: 5px solid var(--gold);
+  animation: modalIn 0.35s;
+}
+@keyframes modalIn { from { opacity: 0; transform: translateY(20px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+.modal-header {
+  background: var(--navy);
+  color: #fff;
+  padding: 18px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+.modal-title { font-family: var(--font-title); font-weight: 800; font-size: 1.2rem; color: var(--gold-light); display: flex; align-items: center; gap: 8px; }
+.modal-close {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.3);
+  color: #fff;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: 0.25s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.modal-close:hover { background: var(--red); border-color: var(--red); }
+.modal-body { padding: 25px; }
+
+.form-section-title {
+  font-family: var(--font-title);
+  font-weight: 800;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin: 18px 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed var(--border);
+}
+.form-section-title:first-child { margin-top: 0; }
+
+.form-group { margin-bottom: 14px; }
+.form-label {
+  display: block;
+  font-family: var(--font-title);
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 6px;
+  font-size: 0.92rem;
+}
+.form-input {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  background: #fdfbf7;
+  transition: 0.25s;
+  outline: none;
+}
+.form-input:focus { border-color: var(--gold); background: #fff; }
+
+.advanced-section {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 15px;
+  margin-bottom: 14px;
+}
+.advanced-section summary {
+  cursor: pointer;
+  font-family: var(--font-title);
+  font-weight: 700;
+  color: var(--navy);
+  font-size: 0.92rem;
+  padding: 4px 0;
+  list-style: none;
+  user-select: none;
+}
+.advanced-section summary::before { content: '⚙️ '; }
+.advanced-section[open] summary { margin-bottom: 12px; }
+.advanced-section .form-group { margin-bottom: 10px; }
+.advanced-section .form-group:last-child { margin-bottom: 0; }
+
+.login-prompt { text-align: center; padding: 10px 0; }
+.login-prompt-icon { font-size: 3rem; margin-bottom: 10px; }
+.login-prompt-text { color: var(--text-muted); margin-bottom: 18px; font-size: 0.98rem; line-height: 1.6; }
+.login-hint {
+  margin-top: 15px;
+  padding: 10px 12px;
+  background: #fef3c7;
+  border: 1px solid #fbbf24;
+  border-radius: 8px;
+  color: #92400e;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+.modal-actions .nav-btn { flex: 1; min-width: 140px; padding: 12px 18px; font-size: 1rem; }
+.btn-save { background: var(--green); color: #fff; }
+.btn-save:hover { background: #047857; }
+.btn-reset { background: var(--red); color: #fff; }
+.btn-reset:hover { background: #b91c1c; }
+.btn-cancel { background: var(--text-muted); color: #fff; }
+.btn-cancel:hover { background: #334155; }
+
+.toast-admin {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #fff;
+  padding: 12px 25px;
+  border-radius: 30px;
+  font-weight: 700;
+  z-index: 10000;
+  opacity: 0;
+  transition: 0.3s;
+  pointer-events: none;
+  background: var(--green);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
+.toast-admin.on { opacity: 1; }
+.toast-admin.error { background: var(--red); }
+
+@media (max-width: 600px) {
+  .modal-actions .nav-btn { min-width: 100%; }
+}
+
+/* ================= تحسينات العرض التعليمي البصري ================= */
+.num-list li {
+  padding-block: 15px !important;
+  padding-inline-start: 68px !important;
+  padding-inline-end: 18px !important;
+  min-height: 58px;
+  display: flex;
+  align-items: flex-start;
+  text-align: right;
+  overflow: visible;
+}
+.num-list li::before {
+  right: auto !important;
+  left: auto !important;
+  inset-inline-start: 16px;
+  top: 14px;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  box-shadow: 0 3px 8px rgba(201,151,58,.28);
+}
+.num-list li > * { position: relative; z-index: 1; }
+
+.accordion-body { background: linear-gradient(180deg, #fff 0%, #fdfcf9 100%); }
+.accordion-body > p {
+  margin: 0 0 14px !important;
+  padding: 15px 18px;
+  line-height: 2.05 !important;
+  background: #fff;
+  border: 1px solid #edf0f3;
+  border-inline-start: 4px solid #cbd5e1;
+  border-radius: 10px;
+}
+.accordion-body > p:nth-of-type(even) { background: #f8fafc; }
+.accordion-body > ul:not(.num-list),
+.accordion-body > ol:not(.num-list) {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 42px 10px 18px;
+}
+.accordion-body li::marker { color: var(--gold); font-weight: 900; }
+
+.edu-callout {
+  position: relative;
+  margin: 18px 0 !important;
+  padding: 44px 20px 18px !important;
+  border-radius: 13px !important;
+  box-shadow: 0 3px 10px rgba(15,23,42,.05);
+}
+.edu-callout::before {
+  content: attr(data-label);
+  position: absolute;
+  inset-inline-start: 16px;
+  top: 10px;
+  font-family: var(--font-title);
+  font-size: .82rem;
+  font-weight: 900;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+.callout-rule { background: #f3f7ff !important; border: 1px solid #c7d7fe !important; border-inline-start: 5px solid var(--blue) !important; }
+.callout-rule::before { background: var(--blue); color: #fff; }
+.callout-definition { background: #f4fbf8 !important; border: 1px solid #bfe7d5 !important; border-inline-start: 5px solid var(--green) !important; }
+.callout-definition::before { background: var(--green); color: #fff; }
+.callout-result { background: #fff9ed !important; border: 1px solid #ecd7a8 !important; border-inline-start: 5px solid var(--gold) !important; }
+.callout-result::before { background: var(--gold); color: var(--navy); }
+.callout-evidence { background: #fdfaf3 !important; border: 1px solid #e7d4aa !important; border-inline-start: 5px solid var(--gold) !important; font-family: var(--font-quran); font-size: 1.12rem; }
+.callout-evidence::before { background: var(--navy); color: var(--gold-light); font-family: var(--font-title); }
+.callout-example { background: #f8fafc !important; border: 1px dashed #94a3b8 !important; border-inline-start: 5px solid #64748b !important; }
+.callout-example::before { background: #64748b; color: #fff; }
+
+.term-gold { color: #9a681c; font-weight: 900; }
+.accordion-body strong, .intro-text strong { color: var(--navy); font-weight: 900; }
+.keyword-blue { color: var(--blue); font-weight: 800; }
+.keyword-green { color: var(--green); font-weight: 800; }
+.learning-flow {
+  background: linear-gradient(90deg, #f3f7ff, #fff9ed) !important;
+  border: 1px solid #d8e0ee !important;
+  border-inline-start: 5px solid var(--gold) !important;
+  font-size: 1.08rem;
+  word-spacing: 4px;
+}
+.verse-panel {
+  font-family: var(--font-quran);
+  font-size: 1.18rem;
+  text-align: center;
+  background: #fdfaf3 !important;
+  border: 2px solid #eaddc4 !important;
+  border-inline-start: 5px solid var(--gold) !important;
+  line-height: 2.25 !important;
+}
+
+.info-card { position: relative; overflow: hidden; }
+.info-card::after { content: ''; position: absolute; inset-inline-start: 0; top: 0; bottom: 0; width: 4px; background: var(--gold); opacity: .65; }
+.info-card:nth-child(2n) { background: #fbfcfe; }
+.info-card:nth-child(3n) { background: #fdfbf7; }
+.intro-text { background: linear-gradient(90deg, #fff, #fdfbf7); }
+.block-header { position: relative; padding-inline-start: 18px; }
+.block-header::before { content: ''; position: absolute; inset-inline-start: 0; top: .3em; width: 7px; height: 1.15em; border-radius: 5px; background: var(--gold); }
+
+@media (max-width: 600px) {
+  .num-list li { padding-inline-start: 62px !important; padding-inline-end: 14px !important; }
+  .num-list li::before { inset-inline-start: 14px; }
+  .accordion-body > p { padding: 13px 14px; }
+  .edu-callout { padding: 43px 15px 15px !important; }
+}
+
+.num-list li {
+  display: flow-root !important;
+  padding: 14px 18px !important;
+  min-height: 62px !important;
+  position: relative !important;
+  text-align: right !important;
+}
+.num-list li::before {
+  position: static !important;
+  float: right !important;
+  margin: 0 0 0 18px !important;
+  width: 32px !important;
+  height: 32px !important;
+  line-height: 32px !important;
+  z-index: auto !important;
+}
+@media (max-width: 600px) {
+  .num-list li { padding: 14px !important; }
+  .num-list li::before { margin-left: 14px !important; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+<!-- ================= HEADER ================= -->
+<header class="hdr" id="mainHeader" style="display:none">
+<div class="hdr-right">
+<div class="logo-box">
+<img alt="شعار الجامعة" onerror="this.style.display='none'; this.parentElement.textContent='جامعة طيبة'" src="../../logo.png"/>
+</div>
+<div class="hdr-dr">د/ باسم القرافي</div>
+</div>
+<div class="hdr-center">
+<div class="hdr-course">الدعوة الإصلاحية (ISLM 141)</div>
+<div class="hdr-lecture">المحاضرة التاسعة: جهود ملوك المملكة العربية السعودية في الدعوة إلى الله</div>
+</div>
+<div class="hdr-left">
+<div class="hdr-stu" id="stuInfo"></div>
+<button aria-label="طي أو فتح الهيدر" class="toggle-btn" id="hdrToggle" onclick="toggleHeader()" title="طي/فتح الهيدر">▼</button>
+</div>
+</header>
+<div class="main">
+<!-- ================= شاشة الدخول ================= -->
+<div class="scr on" id="s-login" style="padding:0; max-width: none;">
+<div class="welcome-wrap">
+<div class="welcome-box">
+<div class="logo-box-login">
+<img alt="شعار الجامعة" onerror="this.style.display='none'" src="../../logo.png"/>
+</div>
+<h1 class="w-title">الدعوة الإصلاحية (ISLM 141)</h1>
+<div class="w-sub">المحاضرة التاسعة: جهود ملوك المملكة العربية السعودية في الدعوة إلى الله (الملك سعود، الملك فيصل، الملك خالد، الملك فهد)</div>
+<div class="w-dr">إعداد: د/ باسم القرافي</div>
+<input class="welcome-input" id="iName" placeholder="أدخل اسمك الكامل هنا..." type="text"/>
+<input class="welcome-input" id="iSec" placeholder="رقم الشعبة (مثال: YM3)" type="text"/>
+<button class="w-btn" onclick="doLogin()">ابدأ رحلة التعلم</button>
+<button class="admin-link" onclick="showAdminPanel()">⚙️ لوحة تحكم أستاذ المادة</button>
+</div>
+</div>
+</div>
+<!-- ================= 0. شاشة الفيديو التمهيدية ================= -->
+<div class="scr" id="s-0"><div class="hero-banner" style="background:#0a1628; border-color:var(--gold); padding:40px;"><div class="hero-icon" style="color:var(--gold);">🎥</div><div class="hero-title" style="color:#fff; font-family:var(--font-quran);">تمهيد وملخص المحاضرة</div><div class="hero-sub" style="color:var(--gold-light);">جهود ملوك المملكة العربية السعودية في الدعوة إلى الله</div></div><div class="video-wrapper"><video controls="" playsinline="" poster="https://www.transparenttextures.com/patterns/arabesque.png" preload="metadata"><source src="summary.mp4" type="video/mp4"/>عذراً، متصفحك لا يدعم تشغيل مقاطع الفيديو.</video></div><div class="block-header">نظرة عامة على موضوعات المحاضرة</div><div style="background:#fff; padding:20px; border-radius:12px; border:1px solid var(--border);"><p style="font-size:1.1rem; line-height:1.8; margin-bottom:15px;">تتناول هذه المحاضرة استمرار الدولة السعودية الحديثة في أداء رسالتها الدعوية وتوسيع نطاقها محلياً وعالمياً عبر عهود الملوك الأربعة:</p><ul class="num-list"><li><span class="gold-text">الملك سعود ﵀:</span> تأسيس دار الإفتاء، وافتتاح الجامعة الإسلامية وجامعة الملك سعود، وترميم الكعبة المشرفة.</li><li><span class="gold-text">الملك فيصل ﵀:</span> ريادة التضامن الإسلامي، وإنشاء منظمة المؤتمر الإسلامي، وهيئة كبار العلماء، وتعليم الفتاة، وبناء المراكز العالمية.</li><li><span class="gold-text">الملك خالد ﵀:</span> تطوير رئاسة الهيئات بمرتبة وزير، وتوسعة المطاف بالرخام البارد، وإنشاء جامعتي أم القرى والملك فيصل، ونصرة الشعب الأفغاني.</li><li><span class="gold-text">الملك فهد ﵀:</span> مجمع الملك فهد لطباعة المصحف الشريف، والنظام الأساسي للحكم، ووزارة الشؤون الإسلامية، والتوسعة الكبرى للحرمين، وشبكة المعاهد والمراكز بقارات العالم.</li></ul></div><div class="nav-row"><div></div><button class="nav-btn btn-navy" onclick="goSlide(1)">التالي: جهود الملك سعود ➜</button></div></div>
+
+<!-- ================= 1. جهود الملك سعود بن عبد العزيز ================= -->
+<div class="scr" data-req="4" id="s-1"><div class="hero-banner"><div class="hero-icon">👑</div><div class="hero-title">الوحدة الأولى: جهود الملك سعود بن عبد العزيز ﵀</div><div class="hero-sub">بناء المؤسسات الشرعية والتعليمية ورعاية الحرمين (1373 - 1384هـ)</div><div class="hero-line"></div><div class="hero-tags"><div class="hero-tag">دار الإفتاء 1374هـ</div><div class="hero-tag">الجامعة الإسلامية 1381هـ</div><div class="hero-tag">ترميم الكعبة 1377هـ</div><div class="hero-tag">تحكيم الشريعة</div></div></div>
+<div class="block-header">مخرجات التعلم</div><div class="info-grid"><div class="info-card"><div class="info-card-icon">🎯</div><div class="info-card-title">السيرة والنشأة</div><div class="info-card-desc">يتعرف على مولد ونشأة وقيادة الملك سعود المبكرة.</div></div><div class="info-card"><div class="info-card-icon">🏛️</div><div class="info-card-title">مأسسة الإفتاء</div><div class="info-card-desc">يبيّن تأسيس دار الإفتاء برئاسة الشيخ محمد بن إبراهيم 1374هـ.</div></div><div class="info-card"><div class="info-card-icon">🎓</div><div class="info-card-title">التعليم والجامعات</div><div class="info-card-desc">يحدد جهوده في إنشاء الجامعة الإسلامية وجامعة الملك سعود والمعاهد.</div></div></div>
+<div class="block-header">مدخل الوحدة</div><div class="intro-text">تولى الملك سعود بن عبد العزيز ﵀ الحكم خلفاً لوالده المؤسس عام 1373هـ، وواصل النهج الشرعي بحزم، واضعاً اللبنات الأولى للمؤسسات الدينية والجامعية الكبرى في المملكة.</div>
+<div class="block-header">افهم بسرعة</div><div class="info-grid"><div class="info-card"><div class="info-card-icon">📜</div><div class="info-card-title">المولد والنشأة</div><div class="info-card-desc">وُلد بالكويت 1319هـ، وقاد حملة حائل 1339هـ.</div></div><div class="info-card"><div class="info-card-icon">⚖️</div><div class="info-card-title">دار الإفتاء</div><div class="info-card-desc">أُنشئت في رمضان 1374هـ برئاسة الشيخ محمد بن إبراهيم.</div></div><div class="info-card"><div class="info-card-icon">🏛️</div><div class="info-card-title">الجامعات الكبرى</div><div class="info-card-desc">افتتاح جامعة الملك سعود والجامعة الإسلامية 1381هـ.</div></div><div class="info-card"><div class="info-card-icon">🕋</div><div class="info-card-title">خدمة الحرمين</div><div class="info-card-desc">ترميم الكعبة المشرفة 1377هـ وبدء توسعة المسجد الحرام.</div></div></div>
+<div class="block-header">النص العلمي الكامل</div><div class="accordion" onclick="toggleAcc(this)"><div class="accordion-header">التعريف به ونشأته وتوليه الحكم<span class="accordion-icon">+</span></div><div class="accordion-body"><p class="edu-callout callout-definition" data-label="المولد والنشأة" style="margin:0 0 14px;line-height:2">وُلد الملك سعود في الكويت عام <strong class="term-blue">1319هـ</strong>، وعاد مع أسرته إلى الرياض بعد فتحها على يد والده الملك عبد العزيز ﵀. تلقى مبادئ القراءة والكتابة والعلوم الشرعية على يد نخبة من علماء نجد، واستفاد من مدرسة والده وتوجيهاته.</p><p style="margin:0 0 14px;line-height:2">برزت قيادته المبكرة حين قاد الحملة على حائل عام <strong class="term-gold">1339هـ</strong>، وشارك في إدارة شؤون المنطقة الوسطى. وبويع ولياً للعهد في <strong class="keyword-blue">16/1/1352هـ</strong>، وتولى مقاليد الحكم إثر وفاة والده في شهر ربيع الأول عام <strong class="keyword-blue">1373هـ</strong>.</p><p style="margin:0 0 14px;line-height:2">شهد عهده تطوراً حضارياً بإنشاء وزارات حيوية (المعارف، الزراعة، التجارة، المواصلات)، واستمر في الحكم حتى <strong class="hl-green">27/6/1384هـ</strong> عند مبايعة الملك فيصل بالحكم.</p></div></div><div class="accordion" onclick="toggleAcc(this)"><div class="accordion-header">أبرز جهوده الدعوية والمؤسسية<span class="accordion-icon">+</span></div><div class="accordion-body"><p class="edu-callout callout-rule" data-label="الثوابت والنهج الشرعي" style="margin:0 0 14px;line-height:2">التزم الملك سعود بتحكيم الشريعة الإسلامية، وصيانة الهوية العربية والإسلامية للبلاد، وتكريم أهل العلم ورفع مكانتهم.</p><ul class="num-list"><li><strong class="term-blue">مأسسة الإفتاء:</strong> أمر بإنشاء <span class="term-gold">«دار الإفتاء والإشراف على الشؤون الدينية والمعاهد»</span> في شهر رمضان <strong class="term-blue">1374هـ</strong> برئاسة سماحة الشيخ محمد بن إبراهيم آل الشيخ ﵀.</li><li><strong class="term-blue">العناية بالتعليم العالي والمعاهد:</strong> افتتاح أول جامعة بالمملكة (جامعة الملك سعود)، وافتتاح <span class="hl-green">الجامعة الإسلامية بالمدينة المنورة</span> عام <strong class="term-blue">1381هـ</strong> لنشر العلم الشرعي لطلاب العالم الإسلامي، والتوسع في المعاهد العلمية الدينية وصرف المكافآت لطلابها.</li><li><strong class="term-blue">عمارة الحرمين ونشر الكتب:</strong> طبع الكتب الدينية لتوعية الناس، والاهتمام بشؤون الحجاج، وترميم الكعبة المشرفة وإصلاحها عام <strong class="term-blue">1377هـ</strong> مع بدء مشروع توسعة المسجد الحرام.</li></ul></div></div>
+<div class="block-header">تطبيق عملي</div><div class="app-scenario learning-flow">📌 رتب أحداث عهد الملك سعود: مولده بالكويت (1319هـ) ← حملة حائل (1339هـ) ← دار الإفتاء (1374هـ) ← ترميم الكعبة (1377هـ) ← الجامعة الإسلامية (1381هـ).</div>
+<div class="block-header">ملخص الوحدة (خريطة ذهنية)</div><div class="tree-container"><div class="tree-root">جهود الملك سعود الدعوية</div><div class="tree-branches"><div class="tree-node"><div class="tree-leaf"><h4>مأسسة الإفتاء</h4><p>دار الإفتاء 1374هـ برئاسة الشيخ محمد بن إبراهيم</p></div></div><div class="tree-node"><div class="tree-leaf"><h4>الجامعات والمعاهد</h4><p>الجامعة الإسلامية 1381هـ وجامعة الملك سعود</p></div></div><div class="tree-node"><div class="tree-leaf"><h4>عمارة الحرمين</h4><p>ترميم الكعبة 1377هـ وتوسعة المسجد الحرام</p></div></div></div></div>
+<div class="block-header">أسئلة الفهم</div><div class="ex-box" id="ex-1-1"><div class="ex-q">1. متى أُنشئت دار الإفتاء والإشراف على الشؤون الدينية في عهد الملك سعود؟</div><div class="ex-opts"><button class="ex-btn" onclick="act(1,1,this,true,'أحسنت! أُنشئت في شهر رمضان 1374هـ برئاسة الشيخ محمد بن إبراهيم آل الشيخ.')">رمضان 1374هـ</button><button class="ex-btn" onclick="act(1,1,this,false,'راجع تاريخ إنشاء دار الإفتاء في عهد الملك سعود.')">محرم 1381هـ</button></div><div class="ex-fb"></div></div><div class="ex-box" id="ex-1-2"><div class="ex-q">2. في أي عام افتتح الملك سعود الجامعة الإسلامية بالمدينة المنورة؟</div><div class="ex-opts"><button class="ex-btn" onclick="act(1,2,this,true,'صحيح! افتتحت الجامعة الإسلامية بالمدينة المنورة عام 1381هـ.')">عام 1381هـ</button><button class="ex-btn" onclick="act(1,2,this,false,'راجع تاريخ افتتاح الجامعة الإسلامية.')">عام 1373هـ</button></div><div class="ex-fb"></div></div><div class="ex-box" id="ex-1-3"><div class="ex-q">3. تم ترميم الكعبة المشرفة وإصلاحها في عهد الملك سعود في عام:</div><div class="ex-opts"><button class="ex-btn" onclick="act(1,3,this,true,'أحسنت! تم ترميم وإصلاح الكعبة المشرفة عام 1377هـ.')">1377هـ</button><button class="ex-btn" onclick="act(1,3,this,false,'راجع تاريخ ترميم الكعبة المشرفة.')">1384هـ</button></div><div class="ex-fb"></div></div><div class="ex-box" id="ex-1-4"><div class="ex-q">4. صل المفاهيم والأحداث بما يناسبها:</div><div class="game-grid" id="game-1"></div></div><div class="progress-tracker"><span>التقدم في هذه الوحدة:</span><div class="prog-dots" id="dots-1"><div class="prog-dot"></div><div class="prog-dot"></div><div class="prog-dot"></div><div class="prog-dot"></div></div></div>
+<div class="nav-row"><button class="nav-btn btn-outline" onclick="goSlide(0)">◁ السابق</button><button class="nav-btn btn-navy" disabled="" id="next-1" onclick="goSlide(2)">التالي: جهود الملك فيصل ➜</button></div></div>
+
+<!-- ================= 2. جهود الملك فيصل بن عبد العزيز ================= -->
+<div class="scr" data-req="4" id="s-2"><div class="hero-banner"><div class="hero-icon">👑</div><div class="hero-title">الوحدة الثانية: جهود الملك فيصل بن عبد العزيز ﵀</div><div class="hero-sub">رائد التضامن الإسلامي والتنظيم القضائي والدعوي الدولي (1384 - 1395هـ)</div><div class="hero-line"></div><div class="hero-tags"><div class="hero-tag">التضامن الإسلامي</div><div class="hero-tag">منظمة المؤتمر الإسلامي 1390هـ</div><div class="hero-tag">هيئة كبار العلماء</div><div class="hero-tag">تعليم الفتاة 1380هـ</div></div></div>
+<div class="block-header">مخرجات التعلم</div><div class="info-grid"><div class="info-card"><div class="info-card-icon">🌍</div><div class="info-card-title">التضامن الدولي</div><div class="info-card-desc">يحلل مشروع التضامن الإسلامي ومؤتمر القمة 1384هـ ومنظمة المؤتمر 1390هـ.</div></div><div class="info-card"><div class="info-card-icon">⚖️</div><div class="info-card-title">التنظيم القضائي</div><div class="info-card-desc">يوضح إنشاء وزارة العدل وهيئة كبار العلماء وإدارة الإشراف بالحرم.</div></div><div class="info-card"><div class="info-card-icon">🕌</div><div class="info-card-title">المراكز العالمية</div><div class="info-card-desc">يعدد المساجد والمعاهد التي شيدها في آسيا وإفريقيا.</div></div></div>
+<div class="block-header">مدخل الوحدة</div><div class="intro-text">نشأ الملك فيصل ﵀ في بيت جده الشيخ عبد الله بن عبد اللطيف آل الشيخ، وجمع بين الحنكة الدبلوماسية المبكرة والقيادة الفذة، فكان رائد التضامن الإسلامي ومؤسس الصروح القضائية والدعوية.</div>
+<div class="block-header">افهم بسرعة</div><div class="info-grid"><div class="info-card"><div class="info-card-icon">🤝</div><div class="info-card-title">قمة مكة 1384هـ</div><div class="info-card-desc">أول مؤتمر قمة إسلامي لجمع الكلمة.</div></div><div class="info-card"><div class="info-card-icon">🌐</div><div class="info-card-title">منظمة المؤتمر 1390هـ</div><div class="info-card-desc">مظلة دولية ضمت أكثر من 45 دولة إسلامية.</div></div><div class="info-card"><div class="info-card-icon">📚</div><div class="info-card-title">هيئة كبار العلماء</div><div class="info-card-desc">تأسيس مجلس الإفتاء من 20 عضواً ووزارة العدل.</div></div><div class="info-card"><div class="info-card-icon">👩‍🎓</div><div class="info-card-title">تعليم الفتاة 1380هـ</div><div class="info-card-desc">تنظيم تعليم المرأة وفق الضوابط الشرعية.</div></div></div>
+<div class="block-header">النص العلمي الكامل</div><div class="accordion" onclick="toggleAcc(this)"><div class="accordion-header">التعريف به ونشأته وخبراته المبكرة<span class="accordion-icon">+</span></div><div class="accordion-body"><p class="edu-callout callout-definition" data-label="المولد والتربية" style="margin:0 0 14px;line-height:2">وُلد في الرياض في شهر صفر عام <strong class="term-blue">1324هـ</strong>. توفيت والدته بعد مولده بخمسة أشهر، فنشأ وتربى في بيت جده لأمه الشيخ <strong class="keyword-blue">عبد الله بن عبد اللطيف آل الشيخ ﵀</strong>، حيث تعلم أصول الدين والتربية الصالحة ولزم مجالس والده.</p><ul class="num-list"><li>أوفده والده لبريطانيا وفرنسا عام <strong class="term-gold">1914م</strong>، وزار أوروبا عام 1926م.</li><li>رأس وفد المملكة في تأسيس <span class="term-blue">هيئة الأمم المتحدة</span> عام <strong class="term-gold">1945م</strong>.</li><li>قاد الجيوش في فتوحات عسير (1340هـ) وحرب اليمن (1352هـ).</li><li>عُين نائباً للملك على الحجاز (1344هـ)، وكان أول وزير للخارجية (1349هـ).</li><li>بويع ملكاً عام <strong class="hl-green">1384هـ</strong> حتى استشهاده يوم الثلاثاء <strong class="hl-red">13/3/1395هـ</strong>.</li></ul></div></div><div class="accordion" onclick="toggleAcc(this)"><div class="accordion-header">التضامن الإسلامي ونصرة قضايا المسلمين<span class="accordion-icon">+</span></div><div class="accordion-body"><p class="edu-callout callout-result" data-label="مشروع التضامن الإسلامي" style="margin:0 0 14px;line-height:2">أعطى المملكة دورها القيادي في نصرة المسلمين عالمياً، ودعا إلى <strong class="term-blue">«التضامن الإسلامي»</strong>، وعقد أول مؤتمر قمة لدول العالم الإسلامي في مكة المكرمة في <strong class="term-gold">17/12/1384هـ</strong>، وقام بجولات لجمع كلمة الأمة.</p><p style="margin:0 0 14px;line-height:2">أثمرت جهوده عن تأسيس <strong class="term-blue">«منظمة المؤتمر الإسلامي»</strong> في محرم <strong class="term-gold">1390هـ</strong> (ضمت أكثر من 45 دولة إسلامية آنذاك)، والمساهمة في تأسيس <span class="keyword-green">البنك الإسلامي للتنمية</span> (1974م)، و<span class="keyword-green">الندوة العالمية للشباب الإسلامي</span> (1392هـ).</p></div></div><div class="accordion" onclick="toggleAcc(this)"><div class="accordion-header">التنظيم المؤسسي والقضائي والتعليمي والمساجد الدولية<span class="accordion-icon">+</span></div><div class="accordion-body"><ul class="num-list"><li><strong class="term-blue">التنظيم القضائي والإفتاء:</strong> وضع نظام قضائي مستقل وإنشاء <span class="term-gold">وزارة العدل</span> والمجلس الأعلى للقضاء، وتأسيس <span class="term-gold">«هيئة كبار العلماء»</span> وتضم عشرين (20) عضواً من كبار العلماء، ودعم هيئات الأمر بالمعروف.</li><li><strong class="term-blue">إدارة الإشراف بالحرم وتوسعة الحرمين:</strong> إنشاء <span class="hl-green">«إدارة الإشراف الديني بالمسجد الحرام»</span> عام <strong class="term-blue">1384هـ</strong> للعناية بالدعوة والإرشاد وتعيين الأئمة والمؤذنين.</li><li><strong class="term-blue">تعليم الفتاة:</strong> بدء وتنظيم تعليم الفتاة وفق الضوابط الشرعية عام <strong class="term-blue">1380هـ</strong>.</li><li><strong class="term-blue">المساجد والمراكز العالمية:</strong> تشييد صروح كبرى منها: (مسجد الملك فيصل في إسلام آباد، مسجد الملك فيصل في نجامينا بتشاد، مسجد التضامن الإسلامي في مقديشو بالصومال، المركز الإسلامي الأفريقي بالخرطوم، معهد الملك فيصل في دكا ببنغلاديش).</li></ul></div></div>
+<div class="block-header">تطبيق عملي</div><div class="app-scenario">📌 استخرج ثلاثة منجزات دولية للملك فيصل في خدمة العالم الإسلامي: مؤتمر القمة 1384هـ، منظمة المؤتمر الإسلامي 1390هـ، البنك الإسلامي للتنمية 1974م.</div>
+<div class="block-header">ملخص الوحدة (خريطة ذهنية)</div><div class="tree-container"><div class="tree-root">منجزات الملك فيصل الدعوية</div><div class="tree-branches"><div class="tree-node"><div class="tree-leaf"><h4>التضامن الدولي</h4><p>قمة مكة ومنظمة المؤتمر الإسلامي 1390هـ</p></div></div><div class="tree-node"><div class="tree-leaf"><h4>البناء المؤسسي</h4><p>هيئة كبار العلماء (20 عضواً) ووزارة العدل</p></div></div><div class="tree-node"><div class="tree-leaf"><h4>المراكز العالمية</h4><p>مساجد إسلام آباد ونجامينا ومقديشو والخرطوم</p></div></div></div></div>
+<div class="block-header">أسئلة الفهم</div><div class="ex-box" id="ex-2-1"><div class="ex-q">1. نشأ الملك فيصل بعد وفاة والدته في بيت جده لأمه:</div><div class="ex-opts"><button class="ex-btn" onclick="act(2,1,this,true,'أحسنت! نشأ في بيت جده الشيخ عبد الله بن عبد اللطيف آل الشيخ.')">الشيخ عبد الله بن عبد اللطيف آل الشيخ</button><button class="ex-btn" onclick="act(2,1,this,false,'راجع سيرة نشأة الملك فيصل رحمه الله.')">الشيخ محمد بن إبراهيم آل الشيخ</button></div><div class="ex-fb"></div></div><div class="ex-box" id="ex-2-2"><div class="ex-q">2. أُنشئت منظمة المؤتمر الإسلامي في عهد الملك فيصل في شهر محرم عام:</div><div class="ex-opts"><button class="ex-btn" onclick="act(2,2,this,true,'صحيح! أُنشئت في محرم عام 1390هـ.')">1390هـ</button><button class="ex-btn" onclick="act(2,2,this,false,'راجع تاريخ تأسيس منظمة المؤتمر الإسلامي.')">1384هـ</button></div><div class="ex-fb"></div></div><div class="ex-box" id="ex-2-3"><div class="ex-q">3. كم كان عدد أعضاء هيئة كبار العلماء عند تأسيسها في عهد الملك فيصل؟</div><div class="ex-opts"><button class="ex-btn" onclick="act(2,3,this,true,'صحيح! كان عدد الأعضاء عشرين (20) عضواً من كبار العلماء.')">عشرون (20) عضواً</button><button class="ex-btn" onclick="act(2,3,this,false,'راجع عدد أعضاء هيئة كبار العلماء عند تأسيسها.')">عشرة أعضاء</button></div><div class="ex-fb"></div></div><div class="ex-box" id="ex-2-4"><div class="ex-q">4. صل المفاهيم بالمؤسسات:</div><div class="game-grid" id="game-2"></div></div><div class="progress-tracker"><span>التقدم في هذه الوحدة:</span><div class="prog-dots" id="dots-2"><div class="prog-dot"></div><div class="prog-dot"></div><div class="prog-dot"></div><div class="prog-dot"></div></div></div>
+<div class="nav-row"><button class="nav-btn btn-outline" onclick="goSlide(1)">◁ السابق</button><button class="nav-btn btn-navy" disabled="" id="next-2" onclick="goSlide(3)">التالي: جهود الملك خالد ➜</button></div></div>
+
+<!-- ================= 3. جهود الملك خالد بن عبد العزيز ================= -->
+<div class="scr" data-req="4" id="s-3"><div class="hero-banner"><div class="hero-icon">👑</div><div class="hero-title">الوحدة الثالثة: جهود الملك خالد بن عبد العزيز ﵀</div><div class="hero-sub">تطوير جهاز الحسبة وعمارة المطاف والجامعات والدعم الإغاثي (1395 - 1402هـ)</div><div class="hero-line"></div><div class="hero-tags"><div class="hero-tag">رئاسة الهيئات بمرتبة وزير</div><div class="hero-tag">توسعة المطاف 1398هـ</div><div class="hero-tag">جامعة أم القرى</div><div class="hero-tag">نصرة أفغانستان</div></div></div>
+<div class="block-header">مخرجات التعلم</div><div class="info-grid"><div class="info-card"><div class="info-card-icon">🏛️</div><div class="info-card-title">مأسسة الحسبة</div><div class="info-card-desc">يتعرف على تحويل الهيئة لرئاسة عامة بمرتبة وزير تتبع رئيس الوزراء.</div></div><div class="info-card"><div class="info-card-icon">🕋</div><div class="info-card-title">عمارة المطاف</div><div class="info-card-desc">يبيّن تفاصيل توسعة المطاف والرخام البارد وقبو زمزم 1398هـ.</div></div><div class="info-card"><div class="info-card-icon">🌍</div><div class="info-card-title">العمل الدولي</div><div class="info-card-desc">يحدد الجامعات المنشأة والمراكز الإسلامية في أوروبا وإفريقيا ونصرة أفغانستان.</div></div></div>
+<div class="block-header">مدخل الوحدة</div><div class="intro-text">تميّز عهد الملك خالد بن عبد العزيز ﵀ (1395 - 1402هـ) بالحرص على توقير العلماء، ونقلة نوعية في جهاز الأمر بالمعروف، وتوسعة تاريخية للمطاف بالحرم المكي، ورعاية كبرى للتعليم العالي وقضايا العالم الإسلامي.</div>
+<div class="block-header">افهم بسرعة</div><div class="info-grid"><div class="info-card"><div class="info-card-icon">🛡️</div><div class="info-card-title">رئاسة الهيئات</div><div class="info-card-desc">جعل الرئاسة العامة بمرتبة وزير ومرجعها رئيس الوزراء.</div></div><div class="info-card"><div class="info-card-icon">🕋</div><div class="info-card-title">توسعة المطاف 1398هـ</div><div class="info-card-desc">رخام بارد مقاوم للحرارة وقسمان لزمزم.</div></div><div class="info-card"><div class="info-card-icon">🎓</div><div class="info-card-title">الجامعات</div><div class="info-card-desc">إنشاء جامعة الملك فيصل وجامعة أم القرى.</div></div><div class="info-card"><div class="info-card-icon">🤝</div><div class="info-card-title">نصرة المسلمين</div><div class="info-card-desc">أول دولة بادرت لدعم ونصرة الشعب الأفغاني.</div></div></div>
+<div class="block-header">النص العلمي الكامل</div><div class="accordion" onclick="toggleAcc(this)"><div class="accordion-header">التعريف به ونشأته وتوليه الحكم<span class="accordion-icon">+</span></div><div class="accordion-body"><p class="edu-callout callout-definition" data-label="المولد والنشأة" style="margin:0 0 14px;line-height:2">وُلد في ربيع الأول عام <strong class="term-blue">1331هـ</strong>، وحفظ القرآن الكريم في طفولته، وتلقى العلوم الشرعية على يد نخبة من العلماء، وكان حريصاً على حضور دروس <strong class="keyword-blue">الشيخ محمد بن إبراهيم آل الشيخ ﵀</strong>، وعُرف بالتواضع والفضل ودماثة الأخلاق.</p><p style="margin:0 0 14px;line-height:2">عُين مستشاراً لأخيه الملك فيصل بالحجاز، ثم ولياً للعهد ونائباً لرئيس مجلس الوزراء عام <strong class="term-gold">1384هـ</strong>، وبويع بالحكم في ربيع الأول عام <strong class="hl-green">1395هـ</strong> حتى وفاته في شعبان <strong class="term-blue">1402هـ</strong>.</p></div></div><div class="accordion" onclick="toggleAcc(this)"><div class="accordion-header">تطوير الرئاسة العامة للهيئات والتعليم العالي<span class="accordion-icon">+</span></div><div class="accordion-body"><ul class="num-list"><li><strong class="term-blue">تطوير جهاز الحسبة:</strong> إنشاء <span class="term-gold">«الرئاسة العامة لهيئة الأمر بالمعروف والنهي عن المنكر»</span> بمظهرها المستقل برئاسة مسؤول بمرتبة وزير ومرجعه رئيس مجلس الوزراء مباشرة لتعزيز فاعليتها واستقلاليتها.</li><li><strong class="term-blue">التوسع في التعليم العالي:</strong> إنشاء <span class="hl-green">«جامعة الملك فيصل»</span> و<span class="hl-green">«جامعة أم القرى»</span> والتوسع في الصروح التعليمية والأكاديمية بالمملكة.</li></ul></div></div><div class="accordion" onclick="toggleAcc(this)"><div class="accordion-header">عمارة الحرم المكي والمراكز العالمية ونصرة المسلمين<span class="accordion-icon">+</span></div><div class="accordion-body"><p class="edu-callout callout-result" data-label="توسعة المسجد الحرام" style="margin:0 0 14px;line-height:2">أمر بإتمام ما تبقى من عمارة وتوسعة المسجد الحرام عام <strong class="term-blue">1396هـ</strong>. وفي عام <strong class="term-gold">1398هـ</strong> تم توسيع المطاف بشكله المعتمد، وتوسيع قبو زمزم لقسمين (رجال ونساء)، وتبليط أرض المطاف برخام بارد مقاوم للحرارة لتيسير الطواف على الحجاج والمعتمرين.</p><p style="margin:0 0 14px;line-height:2"><strong class="term-blue">المراكز والمساجد الدولية:</strong> بناء مساجد ومراكز كبرى منها: (مسجد خورفكان بدبي، جامع أم الحصم بالبحرين، مسجد ومركز الملك فيصل في كوناكري بغينيا، مسجد مدينة قروي بالكاميرون، مسجد باماكو بمالي، والمراكز الثقافية في جنيف، بروكسل، لندن، لشبونة، فيينا).</p><p class="edu-callout callout-rule" data-label="المواقف الدولية" style="margin:0 0 14px;line-height:2">المسارعة إلى نصرة الشعب الأفغاني كأول دولة تبذل الدعم السياسي والمالي والإغاثي عند قيام الجهاد في أفغانستان، إضافة للمشروعات الخيرية الواسعة بالدول الإفريقية.</p></div></div>
+<div class="block-header">تطبيق عملي</div><div class="app-scenario">📌 ميز بين المنشآت في عهد الملك خالد: جامعة أم القرى (تعليم)، رئاسة الهيئة بمرتبة وزير (حسبة)، رخام المطاف البارد (الحرم)، المركز الإسلامي ببروكسل وجنيف (مراكز دولية).</div>
+<div class="block-header">ملخص الوحدة (خريطة ذهنية)</div><div class="tree-container"><div class="tree-root">جهود الملك خالد الدعوية</div><div class="tree-branches"><div class="tree-node"><div class="tree-leaf"><h4>مأسسة الحسبة</h4><p>رئاسة عامة بمرتبة وزير تتبع رئيس الوزراء</p></div></div><div class="tree-node"><div class="tree-leaf"><h4>عمارة المطاف 1398هـ</h4><p>رخام بارد وقبو زمزم وتوسيع المطاف</p></div></div><div class="tree-node"><div class="tree-leaf"><h4>الجامعات والمراكز</h4><p>جامعة أم القرى وجامعة الملك فيصل ومراكز أوروبا</p></div></div></div></div>
+<div class="block-header">أسئلة الفهم</div><div class="ex-box" id="ex-3-1"><div class="ex-q">1. ما التطوير الإداري الذي حظي به جهاز الهيئة في عهد الملك خالد؟</div><div class="ex-opts"><button class="ex-btn" onclick="act(3,1,this,true,'صحيح! أصبحت رئاسة عامة بمرتبة وزير تتبع رئيس الوزراء مباشرة.')">رئاسة عامة بمرتبة وزير تتبع رئيس الوزراء</button><button class="ex-btn" onclick="act(3,1,this,false,'راجع التطوير الإداري للهيئة في عهد الملك خالد.')">دمجها في وزارة العدل</button></div><div class="ex-fb"></div></div><div class="ex-box" id="ex-3-2"><div class="ex-q">2. شملت عمارة المطاف بالحرم المكي عام 1398هـ في عهد الملك خالد:</div><div class="ex-opts"><button class="ex-btn" onclick="act(3,2,this,true,'أحسنت! تم تبليطه برخام بارد مقاوم للحرارة وتوسيع قبو زمزم.')">تبليط المطاف بالرخام البارد وقبو زمزم</button><button class="ex-btn" onclick="act(3,2,this,false,'راجع معالم عمارة المطاف عام 1398هـ.')">بناء مآذن جديدة فقط</button></div><div class="ex-fb"></div></div><div class="ex-box" id="ex-3-3"><div class="ex-q">3. الجامعتان اللتان أُنشئتا في عهد الملك خالد رحمه الله هما:</div><div class="ex-opts"><button class="ex-btn" onclick="act(3,3,this,true,'صحيح! تم إنشاء جامعة الملك فيصل وجامعة أم القرى.')">جامعة الملك فيصل وجامعة أم القرى</button><button class="ex-btn" onclick="act(3,3,this,false,'راجع الجامعات المنشأة في عهد الملك خالد.')">جامعة الملك سعود والجامعة الإسلامية</button></div><div class="ex-fb"></div></div><div class="ex-box" id="ex-3-4"><div class="ex-q">4. صل المفاهيم بما يناسبها:</div><div class="game-grid" id="game-3"></div></div><div class="progress-tracker"><span>التقدم في هذه الوحدة:</span><div class="prog-dots" id="dots-3"><div class="prog-dot"></div><div class="prog-dot"></div><div class="prog-dot"></div><div class="prog-dot"></div></div></div>
+<div class="nav-row"><button class="nav-btn btn-outline" onclick="goSlide(2)">◁ السابق</button><button class="nav-btn btn-navy" disabled="" id="next-3" onclick="goSlide(4)">التالي: جهود الملك فهد ➜</button></div></div>
+
+<!-- ================= 4. جهود الملك فهد بن عبد العزيز ================= -->
+<div class="scr" data-req="4" id="s-4"><div class="hero-banner"><div class="hero-icon">👑</div><div class="hero-title">الوحدة الرابعة: جهود الملك فهد بن عبد العزيز ﵀</div><div class="hero-sub">طباعة المصحف والتوسعات الكبرى والوزارة والمراكز العالمية (1402هـ)</div><div class="hero-line"></div><div class="hero-tags"><div class="hero-tag">مجمع المصحف 1405هـ</div><div class="hero-tag">النظام الأساسي للحكم 1412هـ</div><div class="hero-tag">وزارة الشؤون الإسلامية 1414هـ</div><div class="hero-tag">التوسعة الكبرى للحرمين</div></div></div>
+<div class="block-header">مخرجات التعلم</div><div class="info-grid"><div class="info-card"><div class="info-card-icon">📖</div><div class="info-card-title">مجمع المصحف</div><div class="info-card-desc">يبيّن دور مجمع الملك فهد لطباعة المصحف 1405هـ وإصداراته.</div></div><div class="info-card"><div class="info-card-icon">🏛️</div><div class="info-card-title">الأنظمة والمؤسسات</div><div class="info-card-desc">يوضح النظام الأساسي 1412هـ، ووزارة الشؤون الإسلامية 1414هـ، والمجلس الأعلى 1415هـ.</div></div><div class="info-card"><div class="info-card-icon">🌍</div><div class="info-card-title">المعاهد العالمية</div><div class="info-card-desc">يعدد المعاهد والمراكز في واشنطن، طوكيو، أوروبا، وإفريقيا.</div></div></div>
+<div class="block-header">مدخل الوحدة</div><div class="intro-text">بويع الملك فهد بن عبد العزيز ﵀ بالحكم عام 1402هـ، وشهد عهده قفزات غير مسبوقة في خدمة القرآن الكريم، والتوسعة الكبرى للحرمين، والمأسسة الدعوية العليا، ونشر المراكز الإسلامية في قارات العالم.</div>
+<div class="block-header">افهم بسرعة</div><div class="info-grid"><div class="info-card"><div class="info-card-icon">📖</div><div class="info-card-title">مجمع المصحف 1405هـ</div><div class="info-card-desc">طباعة وتوزيع ~8 ملايين مصحف سنوياً.</div></div><div class="info-card"><div class="info-card-icon">⚖️</div><div class="info-card-title">النظام الأساسي 1412هـ</div><div class="info-card-desc">المادة الأولى: استمداد الحكم من الكتاب والسنة.</div></div><div class="info-card"><div class="info-card-icon">🏢</div><div class="info-card-title">وزارة الشؤون الإسلامية</div><div class="info-card-desc">تأسست في 20/1/1414هـ لحماية العقيدة والمساجد.</div></div><div class="info-card"><div class="info-card-icon">🌐</div><div class="info-card-title">المجلس الأعلى 1415هـ</div><div class="info-card-desc">برئاسة الأمير سلطان لرعاية مسلمي الخارج.</div></div></div>
+<div class="block-header">النص العلمي الكامل</div><div class="accordion" onclick="toggleAcc(this)"><div class="accordion-header">توليه الحكم ورعايته للعلماء والأنظمة الإسلامية<span class="accordion-icon">+</span></div><div class="accordion-body"><p style="margin:0 0 14px;line-height:2">بويع بالحكم في شعبان عام <strong class="term-blue">1402هـ</strong>، وعضده ولي عهده الأمير عبد الله بن عبد العزيز، والنائب الثاني الأمير سلطان بن عبد العزيز رحمهما الله. واصل التزام الدولة بمنهج المؤسس في تحكيم الشريعة.</p><p class="edu-callout callout-evidence" data-label="مقولة خالدة في رعاية العلماء" style="margin:0 0 14px;line-height:2">عقد لقاءات أسبوعية دورية مع العلماء، وقال مقولته الشهيرة: <strong class="keyword-blue">«إن العلماء وطلبة العلم هم أبناء وإخوان مخلصون يحظون بكل الاهتمام»</strong>.</p><ul class="num-list"><li><strong class="term-blue">لائحة الهيئة:</strong> إصدار اللائحة التنفيذية والتفصيلية لهيئة الأمر بالمعروف في <strong class="term-gold">24/12/1407هـ</strong> ودعمها مادياً وبشرياً.</li><li><strong class="term-blue">النظام الأساسي للحكم (1412هـ):</strong> صدر في شعبان 1412هـ ونصت مادته الأولى على استمداد الأنظمة من الكتاب والسنة وقيام الدولة بالدعوة وتطبيق الحدود.</li><li><strong class="term-blue">مجلس الشورى:</strong> إنشاؤه منبثقاً من الشورى الإسلامية بعيداً عن التحزب.</li></ul></div></div><div class="accordion" onclick="toggleAcc(this)"><div class="accordion-header">خدمة القرآن الكريم والتوسعة الكبرى للحرمين<span class="accordion-icon">+</span></div><div class="accordion-body"><p class="edu-callout callout-result" data-label="مجمع طباعة المصحف الشريف" style="margin:0 0 14px;line-height:2">أنشأ <strong class="term-blue">«مجمع الملك فهد لطباعة المصحف الشريف»</strong> بالمدينة المنورة عام <strong class="term-gold">1405هـ</strong>، ويعد أكبر صرح لطباعة المصحف وترجماته بمختلف اللغات وتوزيع حوالي <span class="hl-green">8 ملايين مصحف سنوياً</span> كإهداء، إضافة للمصاحف الصوتية وكتب التفسير والجمعيات الخيرية لتحفيظ القرآن.</p><p style="margin:0 0 14px;line-height:2"><strong class="term-blue">التوسعة التاريخية للحرمين الشريفين:</strong> استيعاب الحرم المكي لأكثر من <span class="keyword-blue">1.5 مليون مصلٍّ</span>، والحرم المدني لأكثر من <span class="keyword-blue">1.2 مليون مصلٍّ</span> في عمارة فريدة متطورة.</p></div></div><div class="accordion" onclick="toggleAcc(this)"><div class="accordion-header">المأسسة الدعوية العليا والمعاهد والمراكز الدولية<span class="accordion-icon">+</span></div><div class="accordion-body"><ul class="num-list"><li><strong class="term-blue">وزارة الشؤون الإسلامية والأوقاف والدعوة والإرشاد:</strong> أُنشئت في <strong class="term-gold">20/1/1414هـ</strong> لحماية العقيدة والدعوة وإدارة الأوقاف والمساجد وإرسال الدعاة.</li><li><strong class="term-blue">المجلس الأعلى للشؤون الإسلامية:</strong> أُنشئ في <strong class="term-gold">30/4/1415هـ</strong> برئاسة النائب الثاني <span class="term-gold">الأمير سلطان بن عبد العزيز</span> لرعاية شؤون الأقليات والجمعيات والمراكز بالخارج.</li><li><strong class="term-blue">نصرة القضايا الكبرى:</strong> تبني قضايا (القدس، البوسنة والهرسك، كوسوفا، الشيشان، كشمير، أفغانستان، الصومال، لبنان).</li><li><strong class="term-blue">المراكز والمعاهد العالمية:</strong> عهد بالإشراف عليها لنجله الأمير <span class="keyword-blue">عبد العزيز بن فهد بن عبد العزيز</span>: (مراكز برازيليا، الأرجنتين، جبل طارق، مدريد، أدنبرة، مدن أمريكا؛ ومعاهد: واشنطن، طوكيو، جيبوتي، موريتانيا، جاكرتا، رأس الخيمة، أكاديميات لندن وألمانيا وأمريكا، وجامعة النيجر، ومعهد لوغا بالسنغال).</li><li><strong class="term-blue">التكريم الدولي:</strong> نيله <span class="hl-green">جائزة الملك فيصل لخدمة الإسلام</span> عام <strong class="term-blue">1404هـ</strong>.</li></ul></div></div>
+<div class="block-header">تطبيق عملي</div><div class="app-scenario">📌 رتب المنجزات الكبرى في عهد الملك فهد: جائزة خدمة الإسلام (1404هـ) ← مجمع المصحف (1405هـ) ← لائحة الهيئة (1407هـ) ← النظام الأساسي (1412هـ) ← وزارة الشؤون الإسلامية (1414هـ) ← المجلس الأعلى (1415هـ).</div>
+<div class="block-header">ملخص الوحدة (خريطة ذهنية)</div><div class="tree-container"><div class="tree-root">جهود الملك فهد الدعوية</div><div class="tree-branches"><div class="tree-node"><div class="tree-leaf"><h4>القرآن والحرمان</h4><p>مجمع المصحف 1405هـ وتوسعة الـ 1.5 مليون مصلٍّ</p></div></div><div class="tree-node"><div class="tree-leaf"><h4>المأسسة والأنظمة</h4><p>النظام الأساسي 1412هـ ووزارة الشؤون الإسلامية 1414هـ</p></div></div><div class="tree-node"><div class="tree-leaf"><h4>المراكز وقضايا الأمة</h4><p>المجلس الأعلى 1415هـ وشبكة المراكز والمعاهد بقارات العالم</p></div></div></div></div>
+<div class="block-header">أسئلة الفهم</div><div class="ex-box" id="ex-4-1"><div class="ex-q">1. متى أُنشئ مجمع الملك فهد لطباعة المصحف الشريف بالمدينة المنورة؟</div><div class="ex-opts"><button class="ex-btn" onclick="act(4,1,this,true,'أحسنت! أُنشئ مجمع المصحف عام 1405هـ.')">عام 1405هـ</button><button class="ex-btn" onclick="act(4,1,this,false,'راجع تاريخ تأسيس مجمع المصحف الشريف.')">عام 1414هـ</button></div><div class="ex-fb"></div></div><div class="ex-box" id="ex-4-2"><div class="ex-q">2. أُنشئت وزارة الشؤون الإسلامية والأوقاف والدعوة والإرشاد في عهد الملك فهد بتاريخ:</div><div class="ex-opts"><button class="ex-btn" onclick="act(4,2,this,true,'صحيح! أُنشئت في 20 محرم 1414هـ.')">20/1/1414هـ</button><button class="ex-btn" onclick="act(4,2,this,false,'راجع تاريخ إنشاء وزارة الشؤون الإسلامية.')">30/4/1415هـ</button></div><div class="ex-fb"></div></div><div class="ex-box" id="ex-4-3"><div class="ex-q">3. من تولى رئاسة المجلس الأعلى للشؤون الإسلامية المنشأ عام 1415هـ؟</div><div class="ex-opts"><button class="ex-btn" onclick="act(4,3,this,true,'أحسنت! تولى رئاسته النائب الثاني لرئيس مجلس الوزراء الأمير سلطان بن عبد العزيز.')">الأمير سلطان بن عبد العزيز</button><button class="ex-btn" onclick="act(4,3,this,false,'راجع من تولى رئاسة المجلس الأعلى للشؤون الإسلامية.')">الأمير عبد العزيز بن فهد</button></div><div class="ex-fb"></div></div><div class="ex-box" id="ex-4-4"><div class="ex-q">4. صل المفاهيم بما يناسبها:</div><div class="game-grid" id="game-4"></div></div><div class="progress-tracker"><span>التقدم في هذه الوحدة:</span><div class="prog-dots" id="dots-4"><div class="prog-dot"></div><div class="prog-dot"></div><div class="prog-dot"></div><div class="prog-dot"></div></div></div>
+<div class="nav-row"><button class="nav-btn btn-outline" onclick="goSlide(3)">◁ السابق</button><button class="nav-btn btn-gold" disabled="" id="next-4" onclick="finishLesson()">✓ إتمام الدروس والانتقال للمراجعة والتقييم</button></div></div>
+
+<!-- ================= TAB: REVIEW (المراجعة الشاملة) ================= -->
+<div class="scr" id="s-review">
+<div class="hero-banner" style="background:var(--navy); color:#fff; border:none;">
+<div class="hero-icon" style="color:var(--gold);">🧠</div>
+<div class="hero-title" style="color:#fff;">المراجعة الشاملة والشهادات والمقارنات</div>
+<div class="hero-sub" style="color:var(--gold-light);">بطاقات الاستذكار والأسئلة المقالية لتثبيت الحقائق التاريخية والدعوية</div>
+</div>
+<div class="block-header">أولاً: بطاقات الاستذكار والفهم (اضغط على البطاقة لقلبها)</div>
+<div class="fc-grid" id="fcBox"></div>
+<div class="block-header" style="margin-top:40px;">ثانياً: الأسئلة المقالية وتطور المؤسسات (١٠ أسئلة)</div>
+<div class="essay-list">
+<div class="essay-item essay-navy" onclick="this.classList.toggle('open')"><div class="essay-q">1. كيف تطور الإفتاء وتنظيم الفتوى عبر عهود الملوك الأربعة؟</div><div class="essay-a">بدأت مأسسة الإفتاء بإنشاء «دار الإفتاء والإشراف على الشؤون الدينية» عام 1374هـ في عهد الملك سعود برئاسة الشيخ محمد بن إبراهيم، ثم أُسست «هيئة كبار العلماء» من 20 عضواً في عهد الملك فيصل، وتواصل التنسيق والتنظيم في عهدي الملك خالد والملك فهد مع دعم استقلالية الفتوى.</div></div>
+<div class="essay-item essay-gold" onclick="this.classList.toggle('open')"><div class="essay-q">2. ما الركائز الأساسية لمشروع التضامن الإسلامي الذي قاده الملك فيصل ﵀؟</div><div class="essay-a">جمع كلمة قادة وشعوب العالم الإسلامي، وتبادل الدعم الاقتصادي والتعليمي، وعقد مؤتمر القمة الإسلامي بمكة (1384هـ)، وإنشاء منظمة المؤتمر الإسلامي (1390هـ)، والبنك الإسلامي للتنمية (1974م)، والندوة العالمية للشباب الإسلامي.</div></div>
+<div class="essay-item essay-navy" onclick="this.classList.toggle('open')"><div class="essay-q">3. بيّن التطور الإداري والتنظيمي لجهاز هيئة الأمر بالمعروف في عهدي الملك خالد والملك فهد.</div><div class="essay-a">في عهد الملك خالد حُوّلت الهيئة إلى «رئاسة عامة» بمرتبة وزير تتبع رئيس مجلس الوزراء مباشرة؛ وفي عهد الملك فهد صدرت لائحتها التنفيذية والتفصيلية في 24/12/1407هـ مع الدعم المالي واستقطاب الكفاءات.</div></div>
+<div class="essay-item essay-gold" onclick="this.classList.toggle('open')"><div class="essay-q">4. ما المعالم الرئيسة لتوسعة المسجد الحرام والمطاف في عهد الملك خالد عام 1398هـ؟</div><div class="essay-a">إتمام العمارة والتوسعة، وتوسيع صحن المطاف بشكله المعتمد، وتبليطه بالرخام البارد المقاوم للحرارة، وتوسيع قبو زمزم لقسمين منفصلين (رجال ونساء).</div></div>
+<div class="essay-item essay-navy" onclick="this.classList.toggle('open')"><div class="essay-q">5. اذكر أثر إنشاء مجمع الملك فهد لطباعة المصحف الشريف بالمدينة المنورة عام 1405هـ.</div><div class="essay-a">يعد أكبر صرح عالمي لطباعة وتسجيل ونشر القرآن الكريم وترجماته بمختلف اللغات وتفسيره، ويطبع ويوزع نحو 8 ملايين مصحف سنوياً كإهداء في مختلف قارات العالم.</div></div>
+<div class="essay-item essay-gold" onclick="this.classList.toggle('open')"><div class="essay-q">6. ما المهام الرئيسة لوزارة الشؤون الإسلامية والأوقاف المنشأة عام 1414هـ؟</div><div class="essay-a">حماية العقيدة الإسلامية الصحيحة، وتنظيم وتوجيه العمل الدعوي في الداخل والخارج، وإدارة وعمارة المساجد والأوقاف، وإرسال الدعاة وتنظيم الدورات العلمية.</div></div>
+<div class="essay-item essay-navy" onclick="this.classList.toggle('open')"><div class="essay-q">7. ما المرتكز الشرعي الذي أكدت عليه المادة الأولى من النظام الأساسي للحكم (1412هـ)؟</div><div class="essay-a">استمداد الحكم والأنظمة من كتاب الله وسنة رسوله ﷺ، وقيام الدولة على تطبيق الشريعة والدعوة إلى الله والأمر بالمعروف والنهي عن المنكر.</div></div>
+<div class="essay-item essay-gold" onclick="this.classList.toggle('open')"><div class="essay-q">8. قارن بين الجامعات الشرعية والعامة المنشأة في عهود الملوك الأربعة.</div><div class="essay-a">الملك سعود: جامعة الملك سعود والجامعة الإسلامية بالمدينة (1381هـ) • الملك فيصل: تنظيم وتوسيع التعليم الجامعي وابتعاث الطلاب • الملك خالد: جامعة الملك فيصل وجامعة أم القرى • الملك فهد: شبكة الأكاديميات والمعاهد الدولية والجامعة الإسلامية بالنيجر.</div></div>
+<div class="essay-item essay-navy" onclick="this.classList.toggle('open')"><div class="essay-q">9. اذكر نماذج من المراكز والمعاهد الإسلامية التي شيدتها المملكة في قارات العالم.</div><div class="essay-a">مساجد إسلام آباد ونجامينا ومقديشو، ومراكز جنيف وبروكسل ولندن ولشبونة ومدريد، ومعهد العلوم بواشنطن، والمعهد العربي بطوكيو، ومعاهد جيبوتي وموريتانيا وإندونيسيا والسنغال.</div></div>
+<div class="essay-item essay-gold" onclick="this.classList.toggle('open')"><div class="essay-q">10. ما الموقف المشهود للمملكة في نصرة الشعب الأفغاني في عهد الملك خالد؟</div><div class="essay-a">كانت المملكة أول دولة تسارع إلى مساندة ونصرة الشعب الأفغاني سياسياً ومادياً وإغاثياً عند قيام الجهاد للدفاع عن هويته الإسلامية.</div></div>
+</div>
+</div>
+
+<!-- ================= TAB: QUIZ (التقييم النهائي) ================= -->
+<div class="scr" id="s-quiz">
+<div class="hero-banner" style="background:#fdfaf3;">
+<div class="hero-icon">🎓</div>
+<div class="hero-title">التقييم الشامل والنهائي</div>
+<div class="hero-sub">يحتوي على ٢٠ سؤالاً لتقييم فهمك للمحاضرة التاسعة (النتيجة تُرسل للدكتور آلياً)</div>
+<div class="hero-line"></div>
+</div>
+<div id="qzBox"></div>
+</div>
+</div>
+
+<!-- ================= BOTTOM NAVIGATION BAR ================= -->
+<div class="bottom-bar" id="bottomBar">
+<button aria-label="طي أو فتح شريط التنقل" class="bbar-toggle" id="bbarToggle" onclick="toggleBottom()" title="طي/فتح شريط التنقل">▼</button>
+<div class="bottom-inner">
+<button class="btab act" data-t="lesson" onclick="switchTab('lesson')">📚 الدرس</button>
+<button class="btab locked" data-t="review" id="tab-review" onclick="switchTab('review')">🧠 المراجعة</button>
+<button class="btab locked" data-t="quiz" id="tab-quiz" onclick="switchTab('quiz')">📝 التقييم</button>
+</div>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="toast-admin" id="adminToast"></div>
+
+<!-- ================= نافذة لوحة التحكم (Modal) ================= -->
+<div class="modal-backdrop" id="adminModal">
+<div class="modal">
+<div class="modal-header">
+<div class="modal-title">⚙️ لوحة تحكم أستاذ المادة</div>
+<button aria-label="إغلاق" class="modal-close" onclick="hideAdminPanel()">✕</button>
+</div>
+<div class="modal-body">
+<div class="login-prompt" id="adminLogin">
+<div class="login-prompt-icon">🔐</div>
+<div class="login-prompt-text">يرجى إدخال كلمة المرور للوصول إلى إعدادات المقرر</div>
+<input class="form-input" id="adminPwd" onkeypress="if(event.key==='Enter')handleAdminLogin()" placeholder="كلمة المرور" style="text-align:center;" type="password"/>
+<button class="nav-btn btn-navy" onclick="handleAdminLogin()" style="width:100%; margin-top:12px;">دخول</button>
+<div class="login-hint">
+          💡 <strong>كلمة المرور الافتراضية:</strong> <code style="background:#fff; padding:2px 6px; border-radius:4px;">admin123</code> — يُنصح بتغييرها فور الدخول الأول.
+        </div>
+</div>
+<div id="adminSettings" style="display:none;">
+<div class="form-section-title">📋 الإعدادات الأساسية</div>
+<div class="form-group">
+<label class="form-label" for="settingDoctorName">اسم الدكتور (يظهر في الهيدر وشاشة الدخول)</label>
+<input class="form-input" id="settingDoctorName" placeholder="مثال: د/ باسم القرافي" type="text"/>
+</div>
+<div class="form-section-title">📊 إعدادات Google Form</div>
+<div class="form-group">
+<label class="form-label" for="settingFormUrl">رابط النموذج (يجب أن ينتهي بـ <code>formResponse</code>)</label>
+<input class="form-input" dir="ltr" id="settingFormUrl" placeholder="https://docs.google.com/forms/d/e/.../formResponse" type="text"/>
+</div>
+<details class="advanced-section">
+<summary>معرّفات الحقول (Entry IDs) — اتركها كما هي إلا إذا غيّرت النموذج</summary>
+<div class="form-group">
+<label class="form-label">عنوان المحاضرة</label>
+<input class="form-input" dir="ltr" id="settingEntryLecture" type="text"/>
+</div>
+<div class="form-group">
+<label class="form-label">اسم الطالب</label>
+<input class="form-input" dir="ltr" id="settingEntryName" type="text"/>
+</div>
+<div class="form-group">
+<label class="form-label">رقم الشعبة</label>
+<input class="form-input" dir="ltr" id="settingEntrySection" type="text"/>
+</div>
+<div class="form-group">
+<label class="form-label">الدرجة</label>
+<input class="form-input" dir="ltr" id="settingEntryScore" type="text"/>
+</div>
+<div class="form-group">
+<label class="form-label">الزمن</label>
+<input class="form-input" dir="ltr" id="settingEntryTime" type="text"/>
+</div>
+</details>
+<div class="form-section-title">🔒 تغيير كلمة المرور (اختياري)</div>
+<div class="form-group">
+<label class="form-label" for="settingNewPwd">كلمة المرور الجديدة (6 أحرف على الأقل)</label>
+<input class="form-input" id="settingNewPwd" placeholder="اتركها فارغة لعدم التغيير" type="password"/>
+</div>
+<div class="form-group">
+<label class="form-label" for="settingConfirmPwd">تأكيد كلمة المرور الجديدة</label>
+<input class="form-input" id="settingConfirmPwd" type="password"/>
+</div>
+<div class="modal-actions">
+<button class="nav-btn btn-save" onclick="handleAdminSave()">💾 حفظ الإعدادات</button>
+<button class="nav-btn btn-reset" onclick="handleAdminReset()">🔄 استعادة الافتراضي</button>
+<button class="nav-btn btn-cancel" onclick="hideAdminPanel()">✕ إلغاء</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+const GAMES = {
+  1: {pairs:[{l:"دار الإفتاء (1374هـ)",r:"الشيخ محمد بن إبراهيم"},{l:"الجامعة الإسلامية (1381هـ)",r:"المدينة المنورة"},{l:"ترميم الكعبة المشرفة",r:"عام 1377هـ"}]},
+  2: {pairs:[{l:"منظمة المؤتمر الإسلامي",r:"محرم 1390هـ"},{l:"هيئة كبار العلماء",r:"عشرون عضواً"},{l:"تعليم الفتاة بالضوابط",r:"عام 1380هـ"}]},
+  3: {pairs:[{l:"رئاسة الهيئات",r:"بمرتبة وزير تتبع رئيس الوزراء"},{l:"توسعة المطاف وقبو زمزم",r:"عام 1398هـ"},{l:"جامعات عهد الملك خالد",r:"أم القرى والملك فيصل"}]},
+  4: {pairs:[{l:"مجمع طباعة المصحف",r:"عام 1405هـ بالمدينة"},{l:"وزارة الشؤون الإسلامية",r:"20 محرم 1414هـ"},{l:"المجلس الأعلى للشؤون الإسلامية",r:"الأمير سلطان 1415هـ"}]}
+};
+
+const FLASHCARDS = [
+  {"q": "متى وأين وُلد الملك سعود بن عبد العزيز ﵀؟", "a": "وُلد عام 1319هـ في الكويت."},
+  {"q": "ما الحملة العسكرية التي قادها الأمير سعود عام 1339هـ؟", "a": "الحملة على حائل."},
+  {"q": "متى أُنشئت دار الإفتاء في عهد الملك سعود ومن رأسها؟", "a": "في رمضان عام 1374هـ برئاسة الشيخ محمد بن إبراهيم آل الشيخ ﵀."},
+  {"q": "في أي عام افتتح الملك سعود الجامعة الإسلامية بالمدينة المنورة؟", "a": "عام 1381هـ."},
+  {"q": "في بيت من نشأ الملك فيصل بن عبد العزيز بعد وفاة والدته؟", "a": "في بيت جده لأمه الشيخ عبد الله بن عبد اللطيف آل الشيخ ﵀."},
+  {"q": "ما المؤتمر العالمي الذي رأس وفد المملكة فيه الأمير فيصل عام 1945م؟", "a": "المؤتمر التأسيسي لهيئة الأمم المتحدة."},
+  {"q": "متى عُقد أول مؤتمر قمة لدول العالم الإسلامي بدعوة من الملك فيصل؟", "a": "في 17/12/1384هـ بمكة المكرمة."},
+  {"q": "متى أُنشئت منظمة المؤتمر الإسلامي وما عدد أعضائها عند التأسيس؟", "a": "أُنشئت في محرم عام 1390هـ، بعضوية أكثر من 45 دولة إسلامية."},
+  {"q": "كم كان عدد أعضاء هيئة كبار العلماء عند تأسيسها في عهد الملك فيصل؟", "a": "عشرون (20) عضواً من كبار العلماء."},
+  {"q": "متى بدأ تنظيم وتيسير تعليم الفتاة في المملكة وفق الضوابط الشرعية؟", "a": "بدءاً من عام 1380هـ."},
+  {"q": "اذكر ثلاثة مساجد أو مراكز إسلامية أُنشئت في عهد الملك فيصل بالخارج.", "a": "مسجد فيصل بإسلام آباد، مسجد فيصل بنجامينا، ومسجد التضامن بمقديشو (أو مركز الخرطوم ومعهد دكا)."},
+  {"q": "من الشيخ الجليل الذي كان الملك خالد يحضر دروسه دوماً في شبابه؟", "a": "سماحة الشيخ محمد بن إبراهيم آل الشيخ ﵀."},
+  {"q": "ما التطوير الإداري الذي أدخله الملك خالد على جهاز هيئة الأمر بالمعروف؟", "a": "جعلها رئاسة عامة بمرتبة وزير يرجع لرئيس الوزراء مباشرة."},
+  {"q": "ما أبرز معالم توسعة المطاف في عهد الملك خالد عام 1398هـ؟", "a": "توسيع المطاف، وتوسيع قبو زمزم لقسمين، وتبليط المطاف برخام بارد مقاوم للحرارة."},
+  {"q": "ما الدولة التي كانت المملكة أول من سارع لنصرة شعبها في عهد الملك خالد؟", "a": "أفغانستان (عند قيام الجهاد لدفع العدوان)."},
+  {"q": "متى صدر النظام الأساسي للحكم وماذا نصت مادته الأولى؟", "a": "صدر في شعبان 1412هـ؛ ونصت المادة الأولى على استمداد الحكم من الكتاب والسنة والدعوة إلى الله."},
+  {"q": "متى أُنشئ مجمع الملك فهد لطباعة المصحف وكم يبلغ معدل إصداره السنوي؟", "a": "أُنشئ عام 1405هـ بالمدينة المنورة، ويصدر سنوياً ما يقارب 8 ملايين مصحف."},
+  {"q": "متى تأسست وزارة الشؤون الإسلامية والأوقاف والدعوة والإرشاد؟", "a": "في 20/1/1414هـ لحماية العقيدة ورعاية المساجد والدعوة والأوقاف."},
+  {"q": "متى أُنشئ المجلس الأعلى للشؤون الإسلامية ومن تولى رئاسته؟", "a": "في 30/4/1415هـ برئاسة النائب الثاني الأمير سلطان بن عبد العزيز."},
+  {"q": "في أي عام نال الملك فهد جائزة الملك فيصل لخدمة الإسلام؟", "a": "عام 1404هـ تقديراً لجهوده الاستثنائية لخدمة الإسلام والمسلمين."}
+];
+
+const QUIZ = [
+  {"q": "في أي عام وُلد الملك سعود بن عبد العزيز ﵀ وأين؟", "o": ["1324هـ في الرياض", "1319هـ في الكويت", "1331هـ في الطائف", "1310هـ في مكة المكرمة"], "a": 1},
+  {"q": "قاد الأمير سعود بن عبد العزيز عام 1339هـ حملة عسكرية متجهة إلى:", "o": ["حائل", "عسير", "الحجاز", "اليمن"], "a": 0},
+  {"q": "أُنشئت دار الإفتاء والإشراف على الشؤون الدينية والمعاهد في عهد الملك سعود في شهر:", "o": ["محرم عام 1373هـ", "رجب عام 1381هـ", "رمضان عام 1374هـ", "ذو الحجة عام 1377هـ"], "a": 2},
+  {"q": "تم ترميم الكعبة المشرفة وإصلاحها في عهد الملك سعود في عام:", "o": ["1373هـ", "1377هـ", "1381هـ", "1384هـ"], "a": 1},
+  {"q": "نشأ الملك فيصل ﵀ بعد وفاة والدته في بيت جده لأمه:", "o": ["الشيخ محمد بن عبد الوهاب", "الشيخ عبد الله بن عبد اللطيف آل الشيخ", "الشيخ محمد بن إبراهيم آل الشيخ", "الشيخ عبد اللطيف بن عبد الرحمن آل الشيخ"], "a": 1},
+  {"q": "ترأس الأمير فيصل وفد المملكة العربية السعودية التأسيسي لهيئة الأمم المتحدة عام:", "o": ["1914م", "1926م", "1945م", "1974م"], "a": 2},
+  {"q": "عُقد أول مؤتمر قمة لدول العالم الإسلامي بدعوة من الملك فيصل في:", "o": ["17/12/1384هـ", "20/1/1390هـ", "13/3/1395هـ", "16/1/1352هـ"], "a": 0},
+  {"q": "أُنشئت منظمة المؤتمر الإسلامي لجمع كلمة المسلمين في شهر محرم عام:", "o": ["1384هـ", "1390هـ", "1392هـ", "1395هـ"], "a": 1},
+  {"q": "تأسست «إدارة الإشراف الديني بالمسجد الحرام» للعناية بأمور الأئمة والدعوة في عهد:", "o": ["الملك سعود عام 1374هـ", "الملك فيصل عام 1384هـ", "الملك خالد عام 1396هـ", "الملك فهد عام 1405هـ"], "a": 1},
+  {"q": "بدأ تنظيم وتيسير تعليم الفتاة رسمياً في المملكة وفق الضوابط الشرعية عام:", "o": ["1373هـ", "1380هـ", "1384هـ", "1395هـ"], "a": 1},
+  {"q": "أحد المساجد والمعاهد التالية أُنشئ خارج المملكة في عهد الملك فيصل ﵀:", "o": ["معهد العلوم العربية والإسلامية بواشنطن", "المركز الإسلامي في جنيف", "المركز الإسلامي الأفريقي في الخرطوم", "الجامعة الإسلامية في النيجر"], "a": 2},
+  {"q": "حظي الملك خالد بنشأة دينية وحفظ القرآن وحضر دروس الشيخ:", "o": ["عبد الله بن حسن", "محمد بن إبراهيم", "عبد العزيز بن باز", "عبد الله بن عبد اللطيف"], "a": 1},
+  {"q": "التطور التنظيمي الذي حظيت به هيئة الأمر بالمعروف في عهد الملك خالد هو:", "o": ["دمجها في وزارة العدل", "جعل رئاستها العامة بمرتبة وزير ومرجعها رئيس مجلس الوزراء", "تحويلها إلى لجنة استشارية بالمجلس الأعلى للقضاء", "جعلها قسماً تابعاً لدار الإفتاء"], "a": 1},
+  {"q": "من معالم توسعة المسجد الحرام في عهد الملك خالد عام 1398هـ:", "o": ["هدم المبنى العثماني بالكامل", "تبليط المطاف برخام بارد وتوسيع قبو زمزم لقسمين", "بناء الأبراج الفندقية المحيطة بالحرم", "إنشاء جسر الجمرات الحديث"], "a": 1},
+  {"q": "الجامعتان اللتان أُنشئتا في عهد الملك خالد رحمه الله هما:", "o": ["جامعة الملك سعود وجامعة الإمام", "جامعة الملك فيصل وجامعة أم القرى", "الجامعة الإسلامية والجامعة الإلكترونية", "جامعة الملك عبد العزيز وجامعة طيبة"], "a": 1},
+  {"q": "صدرت اللائحة التنفيذية والتفصيلية لهيئة الأمر بالمعروف والنهي عن المنكر في عهد الملك فهد بتاريخ:", "o": ["24/12/1407هـ", "20/1/1414هـ", "30/4/1415هـ", "شعبان 1412هـ"], "a": 0},
+  {"q": "نصت المادة الأولى من النظام الأساسي للحكم الصادر عام 1412هـ على:", "o": ["تنظيم الانتخابات البرلمانية وفق الأعراف الدولية", "اعتماد الأنظمة على الكتاب والسنة وقيام الدولة بالدعوة وتطبيق الشريعة", "حصر الوظائف القيادية في السلك الدبلوماسي", "إلغاء المجالس الاستشارية القديمة"], "a": 1},
+  {"q": "يصدر مجمع الملك فهد لطباعة المصحف الشريف بالمدينة المنورة سنوياً ما يقارب:", "o": ["مليون مصحف", "ثلاثة ملايين مصحف", "ثمانية ملايين مصحف", "خمسة عشر مليون مصحف"], "a": 2},
+  {"q": "أُنشئت وزارة الشؤون الإسلامية والأوقاف والدعوة والإرشاد في عهد الملك فهد بتاريخ:", "o": ["13/3/1395هـ", "24/12/1407هـ", "20/1/1414هـ", "30/4/1415هـ"], "a": 2},
+  {"q": "المجلس الذي أُنشئ عام 1415هـ لرعاية شؤون الأقليات والمراكز الإسلامية بالخارج وتولى رئاسته الأمير سلطان هو:", "o": ["مجلس الشورى", "المجلس الأعلى للقضاء", "المجلس الأعلى للشؤون الإسلامية", "مجلس الوزراء الديني"], "a": 2}
+];
+
+/* ================= STATE & LOGIC ================= */
+let user={n:'',s:''}, curSlide=0, startTime=null;
+let progress = { 1:new Set(), 2:new Set(), 3:new Set(), 4:new Set() };
+let activeL = null;
+
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const toast = m => { const t=$('#toast'); t.textContent=m; t.classList.add('on'); setTimeout(()=>t.classList.remove('on'), 3000); };
+
+function doLogin(){
+  const n=$('#iName').value.trim(), s=$('#iSec').value.trim();
+  if(!n||!s) return toast('⚠️ يرجى إدخال الاسم الكامل والشعبة');
+  user={n,s}; $('#stuInfo').textContent=`${n} | الشعبة: ${s}`;
+  $('#mainHeader').style.display='flex'; $('#bottomBar').style.display='flex';
+  startTime = Date.now();
+  renderGames(); renderReview(); renderQuiz();
+  goSlide(0);
+}
+
+function goSlide(i){
+  $$('.scr').forEach(s=>s.classList.remove('on'));
+  $(`#s-${i}`).classList.add('on');
+  curSlide = i; window.scrollTo({top:0, behavior:'smooth'});
+  
+  const vid = $('video');
+  if(vid && i !== 0) vid.pause();
+}
+
+function switchTab(t){
+  const btn = $(`#tab-${t}`);
+  if(btn && btn.classList.contains('locked')) return toast('🔒 أكمل وحدات المحاضرة الأربع أولاً لفتح المراجعة والتقييم');
+  
+  const vid = $('video');
+  if(vid) vid.pause();
+
+  $$('.scr').forEach(s=>s.classList.remove('on'));
+  if(t==='lesson') $(`#s-${curSlide}`).classList.add('on');
+  else $(`#s-${t}`).classList.add('on');
+  
+  $$('.btab').forEach(b=>b.classList.remove('act'));
+  $(`.btab[data-t="${t}"]`).classList.add('act');
+  window.scrollTo(0,0);
+}
+
+function toggleAcc(el){ el.classList.toggle('active'); }
+
+function act(slide, exNum, btn, isCorrect, msg){
+  const box = btn.closest('.ex-box');
+  const fb = box.querySelector('.ex-fb');
+  box.querySelectorAll('.ex-btn').forEach(b => b.style.display='none');
+  fb.textContent = msg;
+  fb.className = 'ex-fb ' + (isCorrect ? 'right' : 'wrong');
+  markDone(slide, exNum);
+}
+
+function markDone(slide, exNum){
+  progress[slide].add(exNum);
+  const dots = $$(`#dots-${slide} .prog-dot`);
+  if(dots[exNum-1]) dots[exNum-1].classList.add('done');
+  if(progress[slide].size === parseInt($(`#s-${slide}`).dataset.req)){
+    const nextBtn = $(`#next-${slide}`);
+    if(nextBtn) { nextBtn.disabled = false; toast('✅ أتممت المطلوب، تفضل للوحدة التالية.'); }
+  }
+}
+
+function finishLesson(){
+  toast('🎉 عظيم! لقد أنهيت وحدات المحاضرة بالكامل. تم فتح المراجعة والتقييم لك.');
+  $$('.btab.locked').forEach(b => b.classList.remove('locked'));
+  switchTab('review');
+}
+
+function renderGames(){
+  for(let i=1; i<=4; i++){
+    if(!GAMES[i]) continue;
+    const g = GAMES[i], sh =[...g.pairs].sort(()=>Math.random()-.5);
+    $(`#game-${i}`).innerHTML = `
+      <div style="display:flex;flex-direction:column;gap:10px">${g.pairs.map((p,idx)=>`<div class="g-item" onclick="pickL(${i},this,${idx})">${p.l}</div>`).join('')}</div>
+      <div style="display:flex;flex-direction:column;gap:10px">${sh.map((p)=>`<div class="g-choice" onclick="pickR(${i},this,'${p.r}')">${p.r}</div>`).join('')}</div>`;
+  }
+}
+
+function pickL(s, el, idx){ $$(`#game-${s} .g-item`).forEach(e=>e.classList.remove('active')); el.classList.add('active'); activeL={s, el, idx}; }
+function pickR(s, el, txt){
+  if(!activeL || activeL.s !== s) return;
+  if(txt === GAMES[s].pairs[activeL.idx].r){
+    activeL.el.classList.add('done'); el.classList.add('done'); activeL = null;
+    if([...$$(`#game-${s} .g-item`)].every(e=>e.classList.contains('done'))) markDone(s, 4);
+  } else { toast('❌ غير مطابق، حاول مجدداً'); activeL.el.classList.remove('active'); activeL = null; }
+}
+
+function renderReview(){
+  $('#fcBox').innerHTML = FLASHCARDS.map(c=>`<div class="fc" onclick="this.classList.toggle('flip')"><div class="fc-in"><div class="fc-f">${c.q}</div><div class="fc-b">${c.a}</div></div></div>`).join('');
+}
+
+let score=0, answered=0;
+function renderQuiz(){
+  $('#qzBox').innerHTML = QUIZ.map((q,i)=>`<div class="qz-card" id="qc-${i}"><h3 style="margin-bottom:20px;color:var(--navy);font-family:var(--font-title);line-height:1.6;">س${i+1}: ${q.q}</h3>${q.o.map((o,j)=>`<button class="qz-opt" onclick="ansQ(${i},${j},this)">${o}</button>`).join('')}</div>`).join('') + `<div id="qzRes"></div>`;
+}
+
+function ansQ(qi, oi, btn){
+  const card = $(`#qc-${qi}`); if(card.dataset.done) return;
+  card.dataset.done = '1';
+  const btns = card.querySelectorAll('.qz-opt'); btns.forEach(b => b.disabled = true);
+  if(oi === QUIZ[qi].a){ btn.classList.add('right'); score++; } 
+  else { btn.classList.add('wrong'); btns[QUIZ[qi].a].classList.add('right'); }
+  answered++; if(answered === QUIZ.length) finishQuiz();
+}
+
+function finishQuiz(){
+  const s = Math.floor((Date.now() - startTime)/1000);
+  const timeStr = `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+
+  const formUrl = getSetting(STORAGE_KEYS.formUrl, DEFAULT_SETTINGS.formUrl);
+  const entries = getSetting(STORAGE_KEYS.entries, DEFAULT_SETTINGS.entries);
+
+  const fd = new FormData();
+  fd.append("entry." + entries.lecture, "التاسعة");
+  fd.append("entry." + entries.name, user.n);
+  fd.append("entry." + entries.section, user.s);
+  fd.append("entry." + entries.score, score);
+  fd.append("entry." + entries.time, timeStr);
+  fetch(formUrl, { method: "POST", mode: "no-cors", body: fd }).catch(e=>console.log(e));
+
+  $('#qzRes').innerHTML = `<div style="text-align:center; padding:40px; background:#f8fafc; border-radius:16px; border:2px solid var(--gold); margin-top:30px;"><h2 style="color:var(--navy);font-family:var(--font-title);">انتهى التقييم!</h2><div style="font-size:4rem;font-weight:900;color:var(--green);margin:15px 0;">${score} / ${QUIZ.length}</div><p style="font-size:1.1rem;color:var(--text-main);"><strong>${user.n}</strong> | الشعبة: <strong>${user.s}</strong></p><p style="margin-top:15px; color:var(--text-muted); font-weight:700;">✅ تم إرسال نتيجتك للدكتور. وقت التعلم: ${timeStr} دقيقة.</p></div>`;
+  $('#qzRes').scrollIntoView({behavior:'smooth'});
+}
+
+/* ================= الإعدادات + لوحة التحكم + الطيات ================= */
+const DEFAULT_SETTINGS = {
+  doctorName: 'د/ باسم القرافي',
+  formUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSediz9qsZmfVfh4eM9JETVU-kjyzEsFAPbavU5yIcb9XryVRg/formResponse',
+  entries: {
+    lecture: '274540327',
+    name:    '1369064066',
+    section: '750406437',
+    score:   '1566546289',
+    time:    '1108870925'
+  }
+};
+
+const STORAGE_KEYS = {
+  doctorName:      'courseDoctorName',
+  formUrl:         'courseFormUrl',
+  entries:         'courseFormEntries',
+  passwordHash:    'adminPasswordHash',
+  headerCollapsed: 'courseHeaderCollapsed',
+  bottomCollapsed: 'courseBottomCollapsed'
+};
+
+function getSetting(key, fallback) {
+  const v = localStorage.getItem(key);
+  if (v === null) return fallback;
+  try { return JSON.parse(v); } catch (e) { return v; }
+}
+function setSetting(key, value) {
+  localStorage.setItem(key, typeof value === 'string' ? value : JSON.stringify(value));
+}
+
+async function sha256(text) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
+}
+
+async function ensureDefaultPassword() {
+  if (!localStorage.getItem(STORAGE_KEYS.passwordHash)) {
+    const hash = await sha256('admin123');
+    localStorage.setItem(STORAGE_KEYS.passwordHash, hash);
+  }
+}
+async function verifyPassword(pwd) {
+  await ensureDefaultPassword();
+  const stored = localStorage.getItem(STORAGE_KEYS.passwordHash);
+  return (await sha256(pwd)) === stored;
+}
+async function changePassword(newPwd) {
+  localStorage.setItem(STORAGE_KEYS.passwordHash, await sha256(newPwd));
+}
+
+function applySettingsToUI() {
+  const docName = getSetting(STORAGE_KEYS.doctorName, DEFAULT_SETTINGS.doctorName);
+  document.querySelectorAll('.hdr-dr').forEach(el => el.textContent = docName);
+  const wDr = document.querySelector('.w-dr');
+  if (wDr) wDr.textContent = 'إعداد: ' + docName;
+
+  const hdr  = document.getElementById('mainHeader');
+  const bar  = document.getElementById('bottomBar');
+  const hBtn = document.getElementById('hdrToggle');
+  const bBtn = document.getElementById('bbarToggle');
+
+  if (getSetting(STORAGE_KEYS.headerCollapsed, '0') === '1' && hdr) {
+    hdr.classList.add('collapsed');
+    if (hBtn) hBtn.textContent = '▲';
+  }
+  if (getSetting(STORAGE_KEYS.bottomCollapsed, '0') === '1' && bar) {
+    bar.classList.add('collapsed');
+    if (bBtn) bBtn.textContent = '▲';
+  }
+}
+
+function toggleHeader() {
+  const hdr = document.getElementById('mainHeader');
+  if (!hdr) return;
+  hdr.classList.toggle('collapsed');
+  const collapsed = hdr.classList.contains('collapsed');
+  setSetting(STORAGE_KEYS.headerCollapsed, collapsed ? '1' : '0');
+  const btn = document.getElementById('hdrToggle');
+  if (btn) btn.textContent = collapsed ? '▲' : '▼';
+}
+
+function toggleBottom() {
+  const bar = document.getElementById('bottomBar');
+  if (!bar) return;
+  bar.classList.toggle('collapsed');
+  const collapsed = bar.classList.contains('collapsed');
+  setSetting(STORAGE_KEYS.bottomCollapsed, collapsed ? '1' : '0');
+  const btn = document.getElementById('bbarToggle');
+  if (btn) btn.textContent = collapsed ? '▲' : '▼';
+}
+
+/* ================= لوحة التحكم ================= */
+function showAdminPanel() {
+  document.getElementById('adminModal').classList.add('on');
+  document.getElementById('adminLogin').style.display = 'block';
+  document.getElementById('adminSettings').style.display = 'none';
+  document.getElementById('adminPwd').value = '';
+  setTimeout(() => document.getElementById('adminPwd').focus(), 100);
+}
+function hideAdminPanel() {
+  document.getElementById('adminModal').classList.remove('on');
+}
+function showSettingsView() {
+  document.getElementById('settingDoctorName').value = getSetting(STORAGE_KEYS.doctorName, DEFAULT_SETTINGS.doctorName);
+  document.getElementById('settingFormUrl').value    = getSetting(STORAGE_KEYS.formUrl,    DEFAULT_SETTINGS.formUrl);
+
+  const e = getSetting(STORAGE_KEYS.entries, DEFAULT_SETTINGS.entries);
+  document.getElementById('settingEntryLecture').value = e.lecture;
+  document.getElementById('settingEntryName').value    = e.name;
+  document.getElementById('settingEntrySection').value = e.section;
+  document.getElementById('settingEntryScore').value   = e.score;
+  document.getElementById('settingEntryTime').value    = e.time;
+
+  document.getElementById('settingNewPwd').value = '';
+  document.getElementById('settingConfirmPwd').value = '';
+
+  document.getElementById('adminLogin').style.display = 'none';
+  document.getElementById('adminSettings').style.display = 'block';
+}
+
+async function handleAdminLogin() {
+  const pwd = document.getElementById('adminPwd').value;
+  if (!pwd) { showAdminToast('⚠️ يرجى إدخال كلمة المرور', 'error'); return; }
+  const ok = await verifyPassword(pwd);
+  if (ok) {
+    showSettingsView();
+  } else {
+    showAdminToast('❌ كلمة المرور غير صحيحة', 'error');
+    document.getElementById('adminPwd').value = '';
+  }
+}
+
+async function handleAdminSave() {
+  const newDocName = document.getElementById('settingDoctorName').value.trim();
+  const newFormUrl = document.getElementById('settingFormUrl').value.trim();
+  if (!newDocName) { showAdminToast('⚠️ اسم الدكتور مطلوب', 'error'); return; }
+  if (!newFormUrl) { showAdminToast('⚠️ رابط النموذج مطلوب', 'error'); return; }
+  if (!newFormUrl.includes('formResponse')) { showAdminToast('⚠️ الرابط يجب أن يحتوي على formResponse', 'error'); return; }
+
+  setSetting(STORAGE_KEYS.doctorName, newDocName);
+  setSetting(STORAGE_KEYS.formUrl, newFormUrl);
+
+  const entries = {
+    lecture: document.getElementById('settingEntryLecture').value.trim() || DEFAULT_SETTINGS.entries.lecture,
+    name:    document.getElementById('settingEntryName').value.trim()    || DEFAULT_SETTINGS.entries.name,
+    section: document.getElementById('settingEntrySection').value.trim() || DEFAULT_SETTINGS.entries.section,
+    score:   document.getElementById('settingEntryScore').value.trim()   || DEFAULT_SETTINGS.entries.score,
+    time:    document.getElementById('settingEntryTime').value.trim()    || DEFAULT_SETTINGS.entries.time
+  };
+  setSetting(STORAGE_KEYS.entries, entries);
+
+  const newPwd = document.getElementById('settingNewPwd').value;
+  const cfmPwd = document.getElementById('settingConfirmPwd').value;
+  if (newPwd) {
+    if (newPwd.length < 6) { showAdminToast('⚠️ كلمة المرور يجب ألا تقل عن 6 أحرف', 'error'); return; }
+    if (newPwd !== cfmPwd) { showAdminToast('⚠️ كلمتا المرور غير متطابقتين', 'error'); return; }
+    await changePassword(newPwd);
+  }
+
+  applySettingsToUI();
+  showAdminToast('✅ تم حفظ الإعدادات بنجاح', 'success');
+  setTimeout(hideAdminPanel, 1200);
+}
+
+function handleAdminReset() {
+  if (!confirm('هل تريد استعادة الإعدادات الافتراضية؟\nسيُحذف اسم الدكتور المخصص ورابط النموذج، ولن تتأثر كلمة المرور.')) return;
+  localStorage.removeItem(STORAGE_KEYS.doctorName);
+  localStorage.removeItem(STORAGE_KEYS.formUrl);
+  localStorage.removeItem(STORAGE_KEYS.entries);
+
+  document.getElementById('settingDoctorName').value = DEFAULT_SETTINGS.doctorName;
+  document.getElementById('settingFormUrl').value    = DEFAULT_SETTINGS.formUrl;
+  const e = DEFAULT_SETTINGS.entries;
+  document.getElementById('settingEntryLecture').value = e.lecture;
+  document.getElementById('settingEntryName').value    = e.name;
+  document.getElementById('settingEntrySection').value = e.section;
+  document.getElementById('settingEntryScore').value   = e.score;
+  document.getElementById('settingEntryTime').value    = e.time;
+
+  applySettingsToUI();
+  showAdminToast('✅ تم استعادة الإعدادات الافتراضية', 'success');
+}
+
+function showAdminToast(msg, type) {
+  const t = document.getElementById('adminToast');
+  t.textContent = msg;
+  t.classList.toggle('error', type === 'error');
+  t.classList.add('on');
+  clearTimeout(showAdminToast._t);
+  showAdminToast._t = setTimeout(() => t.classList.remove('on'), 2800);
+}
+
+document.addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
+    e.preventDefault();
+    showAdminPanel();
+  }
+  if (e.key === 'Escape') hideAdminPanel();
+});
+
+(async function initSettings() {
+  await ensureDefaultPassword();
+  applySettingsToUI();
+})();
+</script>
+</body>
+</html>
